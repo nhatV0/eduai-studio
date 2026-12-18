@@ -8,6 +8,8 @@ const jobs = [
   { file: '../assets/og.jpg',      w: 1200, h: 630, q: 'type=og', jpeg: true },
   { file: 'post-square-code-combat.png', w: 1080, h: 1080, q: 'type=square&img=code-combat-shortquest&tag=Game&title=Code Combat&sub=Game luyện Python lớp 10 · đấu 1v1' },
   { file: 'post-portrait-wordquest.png', w: 1080, h: 1350, q: 'type=portrait&img=WORDQUESTKIDS&tag=Game&title=WordQuest Kids&sub=Đánh vần tiếng Anh tiểu học · 12 ải' },
+  { file: 'post-launch-1080x1350.png', w: 1080, h: 1350, q: 'type=launch' },
+  { file: 'post-launch-1080x1080.png', w: 1080, h: 1080, q: 'type=launch-sq' },
 ];
 (async () => {
   const b = await chromium.launch();

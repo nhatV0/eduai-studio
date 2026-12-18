@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
 Mẫu ảnh thương hiệu EduAI Studio. Mở bằng tham số URL:
-  ?type=cover|og|square|portrait  &title=...  &sub=...  &img=code-combat-shortquest  &tag=Game
+  ?type=cover|og|square|portrait|launch|launch-sq  &title=...  &sub=...  &img=code-combat-shortquest  &tag=Game
 Xuất PNG: node brand/render.cjs  (xem README trong brand/)
 -->
 <html lang="vi"><head><meta charset="utf-8">
@@ -61,6 +61,24 @@ h1 em{font-style:normal;color:var(--accent)}
 .post .sub{font-size:32px;margin-top:16px}
 .post .foot{margin-top:auto;font-size:26px}
 .post .foot:first-of-type{margin-top:0}
+
+/* ---------- launch 1080x1350 / 1080x1080 ---------- */
+.launch{width:1080px;height:1350px;padding:72px;display:flex;flex-direction:column}
+.launch.sq{height:1080px}
+.launch .brand{font-size:36px}
+.launch .new{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}
+.launch .new i{background:var(--bg)}
+.launch h1{font-size:108px;margin-top:56px}
+.launch.sq h1{font-size:96px;margin-top:44px}
+.launch .sub{font-size:31px;margin-top:26px;max-width:860px;line-height:1.4}
+.launch .stage{position:relative;flex:1;margin:40px -10px 0}
+.launch .desk{position:absolute;left:0;top:14px;width:730px;aspect-ratio:16/10;transform:rotate(-2.5deg)}
+.launch .mob{position:absolute;right:24px;top:-6px;width:206px;aspect-ratio:390/844;border-radius:30px;border:6px solid #2a2a2e;transform:rotate(4deg)}
+.launch.sq .desk{width:640px}.launch.sq .mob{width:180px;top:-30px}
+.launch .bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;font-size:27px;font-weight:600}
+.launch .url{background:var(--accent);color:var(--bg);border-radius:999px;padding:.6em 1.1em;font-weight:800;display:inline-flex;gap:.5em;align-items:center}
+.launch .url svg{width:1em;height:1em}
+.launch .svc{font-size:24px;margin-top:22px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#d7ff3d"/><g transform="translate(0 1)" fill="#0c0c0d"><path d="M18 31c11-5 22-4 31 3v41c-9-6-20-7-31-3z"/><path d="M82 31c-11-5-22-4-31 3v41c9-6 20-7 31-3z"/></g><path transform="translate(0 1)" d="M43 44.5v19a2 2 0 0 0 3 1.7l15-9.5a2 2 0 0 0 0-3.4l-15-9.5a2 2 0 0 0-3 1.7z" fill="#d7ff3d"/><path d="M73 11.5l1.7 4.6 4.6 1.7-4.6 1.7L73 24.1l-1.7-4.6-4.6-1.7 4.6-1.7z" fill="#0c0c0d"/></symbol></svg>
 <div id="root"></div>
@@ -76,6 +94,13 @@ const shots = ["code-combat-shortquest","WORDQUESTKIDS","nha-may-du-lieu-game"].
 const R = document.getElementById("root");
 if (type === "cover" || type === "og") {
   R.innerHTML = `<div class="art ${type}"><div class="grid-bg"></div>${shots}<div class="txt">${brand}<h1>${head}</h1>${chips}</div></div>`;
+} else if (type === "launch" || type === "launch-sq") {
+  R.innerHTML = `<div class="art launch ${type==="launch-sq"?"sq":""}"><div class="grid-bg"></div>
+    <div class="foot">${brand}<span class="pill new"><i></i>Mới ra mắt</span></div>
+    <h1>Website<br><em>chính thức</em><br>ra mắt.</h1>
+    ${type==="launch"?`<p class="sub muted">Chơi thử demo, rồi đặt giáo án, game AI, video AI cho lớp bạn chỉ trong 1 phút.</p>`:""}
+    <div class="stage"><div class="shot desk"><img src="shots/site-desktop.webp"></div><div class="shot mob"><img src="shots/site-mobile.webp"></div></div>
+        <div class="bar" style="margin-top:28px"><span class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>eduaistudio.pages.dev</span><span class="muted">Zalo 0852 007 710</span></div></div>`;
 } else {
   const img = q.get("img") || "code-combat-shortquest";
   R.innerHTML = `<div class="art post ${type}"><div class="grid-bg"></div>
