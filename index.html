@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EduAI Studio · Giáo án – Game AI – Video AI theo yêu cầu</title>
+<meta name="description" content="Nhận đặt hàng giáo án KHBD chuẩn CV 5512, game học tập tích hợp AI và video AI cho giáo viên, nhà trường, trung tâm." />
+<meta property="og:title" content="EduAI Studio · Giáo án – Game AI – Video AI theo yêu cầu" />
+<meta property="og:description" content="Đặt hàng giáo án, game học tập và video AI. Xem thử các dự án đã thực hiện." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f8fc; --surface:#fff; --ink:#141a2e; --muted:#5b6380; --line:#e3e6f0;
+    --brand:#4f46e5; --brand-2:#0ea5e9; --accent:#f59e0b; --ok:#16a34a;
+    --radius:16px; --shadow:0 10px 30px -12px rgba(20,26,46,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:inherit}
+  img{max-width:100%}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:600;transition:transform .15s,box-shadow .15s,background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+  .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 20px -8px rgba(79,70,229,.6)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn-zalo{background:#0068ff;color:#fff}
+  .btn-fb{background:#1877f2;color:#fff}
+  .btn-sm{padding:8px 14px;font-size:.9rem}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(247,248,252,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:1.1rem}
+  .logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:1.05rem}
+  .nav-links{display:flex;gap:22px;align-items:center}
+  .nav-links a{text-decoration:none;color:var(--muted);font-weight:500}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a.btn-primary{color:#fff}
+  @media (max-width:820px){.nav-links a:not(.btn){display:none}}
+
+  /* hero */
+  .hero{padding:72px 0 56px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-200px -200px auto auto;width:560px;height:560px;background:radial-gradient(circle,rgba(14,165,233,.18),transparent 65%);z-index:-1}
+  .hero::after{content:"";position:absolute;inset:auto auto -260px -200px;width:600px;height:600px;background:radial-gradient(circle,rgba(79,70,229,.14),transparent 65%);z-index:-1}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+  .eyebrow{display:inline-block;background:#eef2ff;color:var(--brand);font-weight:600;font-size:.85rem;padding:6px 12px;border-radius:999px}
+  h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.15;margin:16px 0;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:1.1rem;color:var(--muted);max-width:56ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .stats{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+  .stat b{display:block;font-size:1.6rem}
+  .stat span{color:var(--muted);font-size:.9rem}
+  .hero-card{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:22px;border:1px solid var(--line)}
+  .hero-card h3{margin:0 0 12px;font-size:1rem}
+  .mini-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .mini-list li{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--bg)}
+  .mini-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:1.25rem;flex:none}
+  .mini-list small{display:block;color:var(--muted)}
+
+  section{padding:64px 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 36px}
+  .sec-head h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0 8px;letter-spacing:-.01em}
+  .sec-head p{color:var(--muted);margin:0}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:900px){.services{grid-template-columns:1fr}}
+  .svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .2s,transform .2s}
+  .svc:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+  .svc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem}
+  .svc h3{margin:0;font-size:1.2rem}
+  .svc p{margin:0;color:var(--muted)}
+  .svc ul{margin:0;padding-left:18px;color:var(--ink)}
+  .svc ul li{margin:4px 0}
+  .svc .btn{margin-top:auto;align-self:flex-start}
+
+  /* projects */
+  .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:26px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:500;color:var(--muted);cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:980px){.projects{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.projects{grid-template-columns:1fr}}
+  .proj{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .proj-cover{height:132px;display:grid;place-items:center;font-size:3rem;position:relative}
+  .proj-cover .tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:999px}
+  .proj-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .proj-body h3{margin:0;font-size:1.05rem}
+  .proj-body p{margin:0;color:var(--muted);font-size:.94rem}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .meta span{font-size:.75rem;background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:6px;color:var(--muted)}
+  .proj-actions{display:flex;gap:8px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+  .proj[hidden]{display:none}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+  @media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:#eef2ff;color:var(--brand);display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+  .step h3{margin:0 0 6px;font-size:1.02rem}
+  .step p{margin:0;color:var(--muted);font-size:.94rem}
+
+  /* order */
+  .order-wrap{display:grid;grid-template-columns:1.4fr .6fr;gap:24px;align-items:start}
+  @media (max-width:900px){.order-wrap{grid-template-columns:1fr}}
+  form.card,.side .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+  .type-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+  @media (max-width:560px){.type-pick{grid-template-columns:1fr}}
+  .type-pick label{border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;display:flex;gap:10px;align-items:center;font-weight:600}
+  .type-pick input{position:absolute;opacity:0;pointer-events:none}
+  .type-pick label:has(input:checked){border-color:var(--brand);background:#eef2ff}
+  .type-pick label:has(input:focus-visible){outline:3px solid var(--brand-2);outline-offset:2px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.grid2{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{font-weight:600;font-size:.92rem}
+  .field label .req{color:#dc2626}
+  .field input,.field select,.field textarea{font:inherit;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:#fbfbfe;color:var(--ink)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+  .field textarea{min-height:110px;resize:vertical}
+  .hint{font-size:.82rem;color:var(--muted)}
+  fieldset{border:0;padding:0;margin:0}
+  .dyn[hidden]{display:none}
+  .form-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  .side{display:grid;gap:16px}
+  .side h3{margin:0 0 10px}
+  .contact-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none}
+  .contact-row:first-of-type{border-top:0}
+  .contact-row .mini-ic{width:42px;height:42px}
+  .contact-row small{display:block;color:var(--muted)}
+  .note{font-size:.9rem;color:var(--muted)}
+
+  /* modal */
+  dialog{border:0;border-radius:20px;padding:0;max-width:560px;width:calc(100% - 32px);box-shadow:0 30px 80px -20px rgba(0,0,0,.4)}
+  dialog::backdrop{background:rgba(20,26,46,.5)}
+  .dlg{padding:26px}
+  .dlg h3{margin:0 0 6px}
+  .dlg pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:inherit;font-size:.9rem;max-height:260px;overflow:auto}
+  .dlg .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .ok-badge{display:inline-flex;gap:6px;align-items:center;color:var(--ok);font-weight:600}
+
+  footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .float-zalo{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#0068ff;color:#fff;display:grid;place-items:center;font-weight:800;text-decoration:none;box-shadow:0 10px 24px -6px rgba(0,104,255,.6);font-size:.85rem}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;transition:transform .25s,visibility .25s;z-index:100;visibility:hidden}
+  .toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">✦</span> <span id="brandName">EduAI Studio</span></a>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="#dich-vu">Dịch vụ</a>
+      <a href="#du-an">Dự án</a>
+      <a href="#quy-trinh">Quy trình</a>
+      <a href="#lien-he">Liên hệ</a>
+      <a class="btn btn-primary btn-sm" href="#dat-hang">Đặt hàng</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Giáo án · Game học tập · Video AI</span>
+        <h1>Học liệu số <span class="grad">đặt riêng</span> cho lớp học của bạn</h1>
+        <p class="lead">Mình nhận soạn giáo án KHBD theo Chương trình GDPT 2018, lập trình game học tập có tích hợp AI và dựng video bài giảng bằng AI cho giáo viên, nhà trường và trung tâm.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#dat-hang">Đăng ký đơn hàng →</a>
+          <a class="btn btn-ghost" href="#du-an">Xem dự án mẫu</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="statProjects">10+</b><span>dự án đã công khai</span></div>
+          <div class="stat"><b>5512</b><span>đúng mẫu công văn</span></div>
+          <div class="stat"><b>PWA</b><span>game chạy được offline</span></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Ba dịch vụ chính">
+        <h3>Bạn cần làm gì?</h3>
+        <ul class="mini-list">
+          <li><span class="mini-ic" style="background:#eef2ff">📘</span><div><b>Giáo án KHBD</b><small>CV 5512 · Toán, Tin, Lí, Tiểu học…</small></div></li>
+          <li><span class="mini-ic" style="background:#e0f2fe">🎮</span><div><b>Game học tập AI</b><small>Web game, chạy trên điện thoại & máy chiếu</small></div></li>
+          <li><span class="mini-ic" style="background:#fef3c7">🎬</span><div><b>Video AI</b><small>Bài giảng, giới thiệu, tiết học mẫu</small></div></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="dich-vu">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Dịch vụ</span>
+        <h2>Ba loại sản phẩm mình nhận làm</h2>
+        <p>Báo giá theo khối lượng và thời hạn. Gửi yêu cầu, mình phản hồi qua Zalo trong ngày.</p>
+      </div>
+      <div class="services">
+        <article class="svc">
+          <div class="ic" style="background:#eef2ff">📘</div>
+          <h3>Giáo án / Kế hoạch bài dạy</h3>
+          <p>Soạn KHBD bám yêu cầu cần đạt của từng bài, đúng bộ sách bạn đang dạy.</p>
+          <ul>
+            <li>Mẫu CV 5512 (THCS, THPT) và mẫu Tiểu học</li>
+            <li>Kết nối tri thức, Chân trời sáng tạo, Cánh Diều</li>
+            <li>Kèm phiếu học tập, câu hỏi, slide nếu cần</li>
+            <li>Tích hợp năng lực số, AI vào hoạt động dạy học</li>
+          </ul>
+          <a class="btn btn-ghost btn-sm" href="#dat-hang" data-pick="giao-an">Đặt giáo án</a>
+        </article>
+        <article class="svc">
+          <div class="ic" style="background:#e0f2fe">🎮</div>
+          <h3>Game học tập tích hợp AI</h3>
+          <p>Web game chạy ngay trên trình duyệt, không cần cài đặt, dùng được khi mất mạng.</p>
+          <ul>
+            <li>Ôn tập, kiểm tra, trò chơi khởi động tiết học</li>
+            <li>Bảng xếp hạng, nhiều màn, chế độ giáo viên</li>
+            <li>Chấm bài, gợi ý bằng AI theo nội dung bài học</li>
+            <li>Bàn giao mã nguồn và link chạy online</li>
+          </ul>
+          <a class="btn btn-ghost btn-sm" href="#dat-hang" data-pick="game">Đặt game</a>
+        </article>
+        <article class="svc">
+          <div class="ic" style="background:#fef3c7">🎬</div>
+          <h3>Video AI</h3>
+          <p>Video bài giảng, video giới thiệu trường/lớp, video thi giáo viên giỏi dựng bằng AI.</p>
+          <ul>
+            <li>Viết kịch bản theo nội dung bài học</li>
+            <li>Giọng đọc AI tiếng Việt, nhân vật hoạt hình</li>
+            <li>Tỉ lệ ngang (YouTube) hoặc dọc (TikTok, Reels)</li>
+            <li>Có phụ đề, nhạc nền, chỉnh sửa theo góp ý</li>
+          </ul>
+          <a class="btn btn-ghost btn-sm" href="#dat-hang" data-pick="video">Đặt video</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="du-an" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Dự án đã làm</span>
+        <h2>Xem thử trước khi đặt</h2>
+        <p>Bấm <b>Dùng thử</b> để mở sản phẩm, hoặc <b>Mã nguồn</b> để xem trên GitHub.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Lọc dự án">
+        <button class="chip" aria-pressed="true" data-filter="all">Tất cả</button>
+        <button class="chip" aria-pressed="false" data-filter="game">Game học tập</button>
+        <button class="chip" aria-pressed="false" data-filter="interactive">Bài giảng tương tác</button>
+        <button class="chip" aria-pressed="false" data-filter="lesson">Giáo án & học liệu</button>
+        <button class="chip" aria-pressed="false" data-filter="tool">Ứng dụng AI & công cụ</button>
+      </div>
+      <div class="projects" id="projects"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="quy-trinh">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Quy trình</span>
+        <h2>Từ yêu cầu đến sản phẩm</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Gửi yêu cầu</h3><p>Điền form bên dưới: loại sản phẩm, môn, lớp, bài, hạn cần.</p></div>
+        <div class="step"><h3>Trao đổi & báo giá</h3><p>Mình liên hệ qua Zalo để chốt nội dung, giá và thời gian.</p></div>
+        <div class="step"><h3>Thực hiện</h3><p>Gửi bản nháp để bạn góp ý, chỉnh sửa đến khi ưng ý.</p></div>
+        <div class="step"><h3>Bàn giao</h3><p>File Word/PDF, link game, video MP4 hoặc mã nguồn đầy đủ.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="dat-hang" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Đăng ký đơn hàng</span>
+        <h2>Mô tả sản phẩm bạn mong muốn</h2>
+        <p>Càng chi tiết, báo giá càng chính xác. Trường có dấu <span style="color:#dc2626">*</span> là bắt buộc.</p>
+      </div>
+      <div class="order-wrap">
+        <form class="card" id="orderForm" novalidate>
+          <fieldset>
+            <legend style="font-weight:600;margin-bottom:10px;padding:0">Loại sản phẩm <span style="color:#dc2626">*</span></legend>
+            <div class="type-pick">
+              <label><input type="radio" name="loai" value="giao-an" checked /> 📘 Giáo án</label>
+              <label><input type="radio" name="loai" value="game" /> 🎮 Game AI</label>
+              <label><input type="radio" name="loai" value="video" /> 🎬 Video AI</label>
+            </div>
+          </fieldset>
+
+          <div class="grid2">
+            <div class="field"><label for="ten">Họ và tên <span class="req">*</span></label><input id="ten" name="ten" autocomplete="name" required /></div>
+            <div class="field"><label for="sdt">Số điện thoại / Zalo <span class="req">*</span></label><input id="sdt" name="sdt" type="tel" inputmode="tel" autocomplete="tel" required placeholder="09xx xxx xxx" /></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" /></div>
+            <div class="field"><label for="donvi">Trường / đơn vị</label><input id="donvi" name="donvi" autocomplete="organization" /></div>
+          </div>
+
+          <!-- Common: subject / grade -->
+          <div class="grid2">
+            <div class="field"><label for="mon">Môn học <span class="req">*</span></label>
+              <select id="mon" name="mon" required>
+                <option value="">— Chọn môn —</option>
+                <option>Toán</option><option>Tin học</option><option>Vật lí</option><option>Hóa học</option><option>Sinh học</option>
+                <option>Ngữ văn / Tiếng Việt</option><option>Tiếng Anh</option><option>Lịch sử</option><option>Địa lí</option>
+                <option>KHTN</option><option>Lịch sử & Địa lí</option><option>Công nghệ</option><option>HĐTN, HN</option><option>GDCD / GDKT&PL</option>
+                <option>Tiểu học (nhiều môn)</option><option>Mầm non</option><option>Khác</option>
+              </select>
+            </div>
+            <div class="field"><label for="lop">Lớp / cấp học <span class="req">*</span></label>
+              <select id="lop" name="lop" required>
+                <option value="">— Chọn lớp —</option>
+                <option>Mầm non</option>
+                <option>Lớp 1</option><option>Lớp 2</option><option>Lớp 3</option><option>Lớp 4</option><option>Lớp 5</option>
+                <option>Lớp 6</option><option>Lớp 7</option><option>Lớp 8</option><option>Lớp 9</option>
+                <option>Lớp 10</option><option>Lớp 11</option><option>Lớp 12</option>
+                <option>Nhiều lớp / khác</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Giáo án -->
+          <div class="dyn" data-for="giao-an">
+            <div class="grid2">
+              <div class="field"><label for="bosach">Bộ sách</label>
+                <select id="bosach" name="bosach"><option>Kết nối tri thức</option><option>Chân trời sáng tạo</option><option>Cánh Diều</option><option>Khác</option></select>
+              </div>
+              <div class="field"><label for="mau">Mẫu giáo án</label>
+                <select id="mau" name="mau"><option>CV 5512 (THCS/THPT)</option><option>CV 2345 (Tiểu học)</option><option>Mẫu riêng của trường</option></select>
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label for="sobai">Số bài / số tiết</label><input id="sobai" name="sobai" placeholder="VD: 5 bài, 12 tiết" /></div>
+              <div class="field"><label for="kemtheo">Kèm theo</label>
+                <select id="kemtheo" name="kemtheo"><option>Chỉ giáo án</option><option>Giáo án + slide</option><option>Giáo án + slide + phiếu học tập</option><option>Trọn bộ + đề kiểm tra</option></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game -->
+          <div class="dyn" data-for="game" hidden>
+            <div class="grid2">
+              <div class="field"><label for="theloai">Thể loại game</label>
+                <select id="theloai" name="theloai"><option>Trắc nghiệm / đố vui</option><option>Phiêu lưu nhiều màn (RPG)</option><option>Kéo thả, ghép cặp</option><option>Lập trình / giải đố</option><option>Mô phỏng 3D</option><option>Chưa rõ, cần tư vấn</option></select>
+              </div>
+              <div class="field"><label for="thietbi">Chạy trên</label>
+                <select id="thietbi" name="thietbi"><option>Điện thoại học sinh</option><option>Máy chiếu / TV lớp học</option><option>Máy tính phòng máy</option><option>Tất cả thiết bị</option></select>
+              </div>
+            </div>
+            <div class="field"><label for="ai">Tính năng AI mong muốn</label><input id="ai" name="ai" placeholder="VD: AI chấm câu trả lời tự luận, gợi ý khi học sinh làm sai…" /></div>
+          </div>
+
+          <!-- Video -->
+          <div class="dyn" data-for="video" hidden>
+            <div class="grid2">
+              <div class="field"><label for="thoiluong">Thời lượng</label>
+                <select id="thoiluong" name="thoiluong"><option>Dưới 1 phút</option><option>1–3 phút</option><option>3–5 phút</option><option>5–10 phút</option><option>Trên 10 phút</option></select>
+              </div>
+              <div class="field"><label for="tile">Tỉ lệ khung hình</label>
+                <select id="tile" name="tile"><option>Ngang 16:9 (YouTube, máy chiếu)</option><option>Dọc 9:16 (TikTok, Reels)</option><option>Vuông 1:1</option></select>
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label for="phongcach">Phong cách</label>
+                <select id="phongcach" name="phongcach"><option>Hoạt hình 2D</option><option>Nhân vật AI dẫn chuyện</option><option>Điện ảnh / chân thực</option><option>Infographic, chữ động</option></select>
+              </div>
+              <div class="field"><label for="kichban">Kịch bản</label>
+                <select id="kichban" name="kichban"><option>Mình đã có kịch bản</option><option>Nhờ viết kịch bản</option></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field"><label for="mota">Mô tả yêu cầu <span class="req">*</span></label>
+            <textarea id="mota" name="mota" required placeholder="Tên bài, nội dung chính, mục đích sử dụng (dạy trên lớp, thi GVG, hội giảng…), ý tưởng bạn muốn có."></textarea>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="han">Cần hoàn thành trước</label><input id="han" name="han" type="date" /></div>
+            <div class="field"><label for="ngansach">Ngân sách dự kiến</label>
+              <select id="ngansach" name="ngansach"><option>Chưa xác định, cần báo giá</option><option>Dưới 500.000đ</option><option>500.000đ – 1.000.000đ</option><option>1 – 3 triệu</option><option>3 – 5 triệu</option><option>Trên 5 triệu</option></select>
+            </div>
+          </div>
+          <div class="field"><label for="thamkhao">Link tham khảo (nếu có)</label><input id="thamkhao" name="thamkhao" type="url" placeholder="https://… (file mẫu, video bạn thích, Google Drive)" /></div>
+          <input type="text" name="_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="submitBtn">Gửi đơn hàng</button>
+            <span class="hint">Sau khi gửi, bạn có thể chuyển nội dung đơn qua Zalo hoặc Messenger.</span>
+          </div>
+        </form>
+
+        <div class="side" id="lien-he">
+          <div class="card">
+            <h3>Liên hệ trực tiếp</h3>
+            <a class="contact-row" id="zaloLink" href="#" target="_blank" rel="noopener">
+              <span class="mini-ic" style="background:#0068ff;color:#fff;font-weight:800;font-size:.75rem">Zalo</span>
+              <div><b id="zaloText"></b><small>Nhắn tin, gọi Zalo</small></div>
+            </a>
+            <a class="contact-row" id="fbLink" href="#" target="_blank" rel="noopener">
+              <span class="mini-ic" style="background:#1877f2;color:#fff;font-weight:800">f</span>
+              <div><b>Fanpage Facebook</b><small>Xem sản phẩm, nhắn tin</small></div>
+            </a>
+            <a class="contact-row" id="ghLink" href="#" target="_blank" rel="noopener">
+              <span class="mini-ic" style="background:#141a2e;color:#fff;font-weight:800;font-size:.8rem">Git</span>
+              <div><b>GitHub</b><small>Mã nguồn các dự án</small></div>
+            </a>
+          </div>
+          <div class="card">
+            <h3>Lưu ý</h3>
+            <p class="note">Mỗi đơn có một <b>mã đơn</b> riêng. Khi nhắn Zalo, bạn chỉ cần gửi mã đơn kèm nội dung để mình tra cứu nhanh.</p>
+            <p class="note">Thông tin của bạn chỉ dùng để liên hệ về đơn hàng.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> <span class="brandFoot">EduAI Studio</span> · Giáo án – Game AI – Video AI</span>
+    <span><a href="#dat-hang">Đặt hàng</a> · <a id="fbFoot" href="#" target="_blank" rel="noopener">Facebook</a> · <a id="zaloFoot" href="#" target="_blank" rel="noopener">Zalo</a></span>
+  </div>
+</footer>
+
+<a class="float-zalo" id="floatZalo" href="#" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a>
+
+<dialog id="doneDlg">
+  <div class="dlg">
+    <span class="ok-badge" id="dlgStatus">✓ Đã ghi nhận đơn hàng</span>
+    <h3 style="margin-top:6px">Mã đơn: <span id="dlgCode"></span></h3>
+    <p class="note" id="dlgNote">Bấm một nút bên dưới để gửi nội dung đơn cho mình. Nội dung đã được sao chép sẵn, bạn chỉ cần dán vào khung chat.</p>
+    <pre id="dlgText"></pre>
+    <div class="row">
+      <a class="btn btn-zalo" id="dlgZalo" href="#" target="_blank" rel="noopener">Gửi qua Zalo</a>
+      <a class="btn btn-fb" id="dlgFb" href="#" target="_blank" rel="noopener">Gửi qua Messenger</a>
+      <button class="btn btn-ghost" id="dlgCopy" type="button">Sao chép lại</button>
+      <button class="btn btn-ghost" id="dlgClose" type="button">Đóng</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===================== CẤU HÌNH – sửa tại đây ===================== */
+const CONFIG = {
+  brand: "EduAI Studio",
+  zalo: "0852007710",
+  facebook: "https://www.facebook.com/profile.php?id=61578508379232",
+  // Messenger cho trang cá nhân/fanpage có id số: m.me/<id>
+  messenger: "https://m.me/61578508379232",
+  github: "https://github.com/nhatV0",
+  // Dán URL Web App của Google Apps Script (xem file apps-script.gs) để đơn hàng tự lưu vào Google Sheets.
+  // Để trống "" thì đơn chỉ được chuyển qua Zalo/Messenger.
+  sheetEndpoint: ""
+};
+
+const GH = "https://github.com/nhatV0/";
+const PAGES = "https://nhatv0.github.io/";
+/* Danh sách dự án. demo: link dùng thử (GitHub Pages); để null nếu chưa có. */
+const PROJECTS = [
+  { cat:"game", emoji:"🧙", bg:"linear-gradient(135deg,#312e81,#7c3aed)", tag:"Tin học 10",
+    title:"Code Combat — Vương Quốc Ma Pháp",
+    desc:"Game luyện Python 3 cho học sinh lớp 10 (Bài 16 → 28, KNTT) kèm đấu trường ShortQuest 1v1.",
+    meta:["Python","PWA offline","Đối kháng"], repo:"code-combat-shortquest", demo:true },
+  { cat:"game", emoji:"🏭", bg:"linear-gradient(135deg,#0f766e,#22d3ee)", tag:"Tin học 10",
+    title:"Nhà Máy Dữ Liệu",
+    desc:"13 bài thực hành Python Chủ đề F trên bản đồ 2.5D, mỗi bài 3 chặng: kéo thả → sửa lỗi → tự code. Có chế độ giáo viên.",
+    meta:["Python","Bản đồ isometric","117 ★"], repo:"nha-may-du-lieu-game", demo:true },
+  { cat:"game", emoji:"🛡️", bg:"linear-gradient(135deg,#f59e0b,#ef4444)", tag:"Tiếng Anh tiểu học",
+    title:"WordQuest Kids — Hiệp Sĩ Gõ Chữ",
+    desc:"Game RPG đánh vần tiếng Anh cho học sinh 6–11 tuổi: 12 ải, 374 từ vựng trọng tâm, chạy offline trên điện thoại.",
+    meta:["Tiếng Anh","12 ải","PWA"], repo:"WORDQUESTKIDS", demo:true },
+  { cat:"interactive", emoji:"⚗️", bg:"linear-gradient(135deg,#0ea5e9,#6366f1)", tag:"Hóa học 11",
+    title:"Giải Mã Phân Tử 3D — Bài 12",
+    desc:"Bài học tương tác mô hình phân tử 3D cho Hóa học 11, xoay, phóng to và khám phá cấu trúc.",
+    meta:["3D","Tương tác"], repo:"BAITUONGTACHOA11_BAI12", demo:true },
+  { cat:"interactive", emoji:"🏯", bg:"linear-gradient(135deg,#b91c1c,#f59e0b)", tag:"Lịch sử",
+    title:"Biên Niên Sử Việt — Hành Trình Di Sản",
+    desc:"Dòng thời gian tương tác về lịch sử và di sản Việt Nam, dùng cho tiết học và ngoại khóa.",
+    meta:["Timeline","Di sản"], repo:"BienNienSuViet", demo:true },
+  { cat:"interactive", emoji:"💻", bg:"linear-gradient(135deg,#1e293b,#475569)", tag:"Tin học THPT",
+    title:"THPT Office Interactive",
+    desc:"Học liệu tương tác Tin học THPT: lý thuyết kèm câu hỏi, ví dụ C++ và lập trình thi đấu.",
+    meta:["React","C++"], repo:"thpt-office-interactive", demo:false },
+  { cat:"lesson", emoji:"📚", bg:"linear-gradient(135deg,#4f46e5,#0ea5e9)", tag:"Tin học THPT",
+    title:"Hệ thống học liệu Tin học THPT",
+    desc:"Website học liệu cho học sinh THPT Chuyên Bến Tre: khóa học, giáo án KHBD, trình đọc PDF.",
+    meta:["KHBD","Học liệu số"], repo:"TinCBT", demo:true },
+  { cat:"lesson", emoji:"🗂️", bg:"linear-gradient(135deg,#16a34a,#84cc16)", tag:"Hồ sơ",
+    title:"Hồ Sơ Năng Lực Sáng Tạo",
+    desc:"Trang trưng bày sản phẩm học tập và giáo án dạng PDF, xem trực tiếp trên web.",
+    meta:["Giáo án","Portfolio"], repo:"SanphamhoctapMaiLe", demo:true },
+  { cat:"tool", emoji:"🌻", bg:"linear-gradient(135deg,#facc15,#f97316)", tag:"Ứng dụng AI",
+    title:"Vườn Học Tập AI — Sunflower Mentor",
+    desc:"Trợ lý AI hỗ trợ học tập cá nhân hóa và chăm sóc sức khỏe tinh thần học đường cho THPT.",
+    meta:["AI","React","Cloudflare"], repo:"vuon-hoc-tap-ai", demo:false },
+  { cat:"tool", emoji:"👥", bg:"linear-gradient(135deg,#db2777,#a855f7)", tag:"Công cụ lớp học",
+    title:"Sơ Đồ Chia Nhóm & Đội Trưởng",
+    desc:"Chia nhóm học sinh ngẫu nhiên và chọn đội trưởng ngay trên máy chiếu.",
+    meta:["Tiện ích","1 file"], repo:"chialopne", demo:true },
+];
+/* ================================================================== */
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const zaloUrl = "https://zalo.me/" + CONFIG.zalo;
+
+// Contacts
+[["#zaloLink",zaloUrl],["#zaloFoot",zaloUrl],["#floatZalo",zaloUrl],["#fbLink",CONFIG.facebook],["#fbFoot",CONFIG.facebook],["#ghLink",CONFIG.github],["#dlgZalo",zaloUrl],["#dlgFb",CONFIG.messenger]]
+  .forEach(([sel,url]) => $(sel).href = url);
+$("#zaloText").textContent = CONFIG.zalo.replace(/(\d{4})(\d{3})(\d{3})/,"$1 $2 $3");
+$("#year").textContent = new Date().getFullYear();
+$("#brandName").textContent = CONFIG.brand;
+$$(".brandFoot").forEach(e => e.textContent = CONFIG.brand);
+$("#statProjects").textContent = PROJECTS.length + "";
+
+// Projects
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#projects").innerHTML = PROJECTS.map(p => {
+  const demo = p.demo === true ? PAGES + p.repo + "/" : p.demo;
+  return `<article class="proj" data-cat="${p.cat}">
+    <div class="proj-cover" style="background:${p.bg}"><span class="tag">${esc(p.tag)}</span><span aria-hidden="true">${p.emoji}</span></div>
+    <div class="proj-body">
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.desc)}</p>
+      <div class="meta">${p.meta.map(m=>`<span>${esc(m)}</span>`).join("")}</div>
+      <div class="proj-actions">
+        ${demo ? `<a class="btn btn-primary btn-sm" href="${demo}" target="_blank" rel="noopener">Dùng thử ↗</a>` : ""}
+        <a class="btn btn-ghost btn-sm" href="${GH + p.repo}" target="_blank" rel="noopener">Mã nguồn</a>
+      </div>
+    </div></article>`;
+}).join("");
+
+$$(".chip").forEach(b => b.addEventListener("click", () => {
+  $$(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const f = b.dataset.filter;
+  $$(".proj").forEach(p => p.hidden = f !== "all" && p.dataset.cat !== f);
+}));
+
+// Dynamic fields by type
+function syncType(){
+  const t = $('input[name="loai"]:checked').value;
+  $$(".dyn").forEach(d => d.hidden = d.dataset.for !== t);
+}
+$$('input[name="loai"]').forEach(r => r.addEventListener("change", syncType));
+$$("[data-pick]").forEach(a => a.addEventListener("click", () => {
+  const r = $(`input[name="loai"][value="${a.dataset.pick}"]`); r.checked = true; syncType();
+}));
+// Allow #dat-hang?loai=game style deep links
+const qp = new URLSearchParams(location.search).get("loai");
+if (qp && $(`input[name="loai"][value="${qp}"]`)) { $(`input[name="loai"][value="${qp}"]`).checked = true; }
+syncType();
+$("#han").min = new Date().toISOString().slice(0,10);
+
+// Toast
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2600); }
+
+// Submit
+const TYPE_LABEL = {"giao-an":"Giáo án","game":"Game AI","video":"Video AI"};
+const LABELS = {ten:"Họ tên",sdt:"SĐT/Zalo",email:"Email",donvi:"Đơn vị",mon:"Môn",lop:"Lớp",bosach:"Bộ sách",mau:"Mẫu giáo án",sobai:"Số bài/tiết",kemtheo:"Kèm theo",
+  theloai:"Thể loại game",thietbi:"Thiết bị",ai:"Tính năng AI",thoiluong:"Thời lượng",tile:"Tỉ lệ",phongcach:"Phong cách",kichban:"Kịch bản",mota:"Mô tả",han:"Hạn",ngansach:"Ngân sách",thamkhao:"Tham khảo"};
+
+function collect(){
+  const form = $("#orderForm"); const t = $('input[name="loai"]:checked').value;
+  const data = { loai: TYPE_LABEL[t] };
+  $$("#orderForm [name]").forEach(el => {
+    if (el.name==="loai" || el.name==="_hp") return;
+    const dyn = el.closest(".dyn"); if (dyn && dyn.hidden) return;
+    if (el.value.trim()) data[el.name] = el.value.trim();
+  });
+  return data;
+}
+function orderCode(){
+  const d=new Date(), p=n=>String(n).padStart(2,"0");
+  return "DH"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+}
+function toText(code,data){
+  const lines=[`🧾 ĐƠN HÀNG ${code}`, `Loại: ${data.loai}`];
+  for (const k in LABELS) if (data[k]) lines.push(`${LABELS[k]}: ${k==="han"?data[k].split("-").reverse().join("/"):data[k]}`);
+  return lines.join("\n");
+}
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch { const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand("copy"); }catch{} ta.remove(); return ok; }
+}
+
+$("#orderForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  if (form._hp.value) return; // bot
+  const required = $$("#orderForm [required]").filter(el => !el.closest(".dyn")?.hidden);
+  const bad = required.find(el => !el.value.trim());
+  if (bad){ bad.focus(); toast("Vui lòng điền: " + (LABELS[bad.name]||bad.name)); return; }
+  if (!/^[0-9+\s.()-]{9,15}$/.test(form.sdt.value.trim())){ form.sdt.focus(); toast("Số điện thoại chưa đúng"); return; }
+
+  const data = collect(); const code = orderCode(); data.ma = code;
+  const text = toText(code, data);
+  const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Đang gửi…";
+
+  let saved = false;
+  if (CONFIG.sheetEndpoint){
+    try{
+      await fetch(CONFIG.sheetEndpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+      saved = true;
+    }catch(err){ console.warn(err); }
+  }
+  try { localStorage.setItem("lastOrder", JSON.stringify({code,text,at:Date.now()})); } catch {}
+  const copied = await copy(text);
+
+  $("#dlgCode").textContent = code;
+  $("#dlgText").textContent = text;
+  $("#dlgStatus").textContent = saved ? "✓ Đơn hàng đã được gửi" : "✓ Đơn hàng đã được tạo";
+  $("#dlgNote").textContent = (saved ? "Mình đã nhận được đơn và sẽ liên hệ sớm. " : "Bước cuối: bấm Gửi qua Zalo hoặc Messenger để mình nhận được đơn. ")
+    + (copied ? "Nội dung đã được sao chép, bạn chỉ cần dán vào khung chat." : "Hãy sao chép nội dung bên dưới và dán vào khung chat.");
+  $("#doneDlg").showModal();
+  btn.disabled = false; btn.textContent = "Gửi đơn hàng";
+  form.reset(); syncType();
+});
+$("#dlgCopy").addEventListener("click", async () => toast(await copy($("#dlgText").textContent) ? "Đã sao chép nội dung đơn" : "Không sao chép được, hãy bôi đen và copy"));
+$("#dlgClose").addEventListener("click", () => $("#doneDlg").close());
+</script>
+</body>
+</html>
