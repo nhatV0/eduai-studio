@@ -2,7 +2,9 @@
 
 Trang giới thiệu và nhận đặt hàng **Giáo án, Game AI, Video AI**, có lưới demo để khách chơi thử.
 
-**Link:** https://nhatv0.github.io/eduai-studio/
+**Link chính:** https://eduaistudio.pages.dev/ (Cloudflare Pages, tự deploy từ nhánh `main`)
+
+Link phụ: https://nhatv0.github.io/eduai-studio/ (GitHub Pages)
 
 ## Có gì trong trang
 - Hero kèm 2 băng ảnh demo chạy ngang (dừng khi rê chuột, tắt khi máy bật "giảm chuyển động").
@@ -40,5 +42,5 @@ node scripts/smoke.cjs http://localhost:4173/
 Script kiểm tra: không có lỗi console hay request lỗi, không tràn ngang ở 360, 390, 768 và 1280px, nút icon có nhãn, bộ lọc chạy đúng, luồng đặt hàng chạy trọn vẹn.
 
 ## Deploy và quay về bản cũ
-Trang chạy trên GitHub Pages (nhánh `main`, thư mục `/`): đẩy code lên là 1–2 phút sau trang tự cập nhật.
-Muốn quay về bản trước, chạy `git revert <commit>` rồi đẩy lên.
+Đẩy code lên nhánh `main` thì cả Cloudflare Pages (project `eduaistudio`, nối GitHub) và GitHub Pages đều tự cập nhật sau 1–2 phút.
+Muốn quay về bản trước: chạy `git revert <commit>` rồi đẩy lên, hoặc vào Cloudflare → Workers & Pages → eduaistudio → Deployments, chọn bản cũ và bấm Rollback.
