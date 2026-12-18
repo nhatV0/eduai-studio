@@ -1,0 +1,60 @@
+// Smoke test: node scripts/smoke.cjs <url> [outDir]
+// Kiểm: 0 lỗi console, 0 request lỗi, không tràn ngang (360/390/768/1280), luồng đặt hàng end-to-end.
+const { chromium } = require('playwright');
+const url = process.argv[2] || 'http://localhost:4173/';
+const out = process.argv[3] || '.';
+(async () => {
+  const browser = await chromium.launch();
+  const errors = [];
+  for (const [name, vp] of [['360', { width: 360, height: 780 }], ['mobile', { width: 390, height: 844 }], ['tablet', { width: 768, height: 1024 }], ['desktop', { width: 1280, height: 800 }]]) {
+    const page = await browser.newPage({ viewport: vp });
+    const skip = s => /favicon|fonts\.(googleapis|gstatic)/.test(s);
+    page.on('console', m => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && errors.push(`[${name}] ${m.text()}`));
+    page.on('pageerror', e => errors.push(`[${name}] ${e.message}`));
+    page.on('requestfailed', r => !skip(r.url()) && errors.push(`[${name}] FAILED ${r.url()}`));
+    page.on('response', r => r.status() >= 400 && !skip(r.url()) && errors.push(`[${name}] ${r.status()} ${r.url()}`));
+    await page.goto(url, { waitUntil: 'networkidle' });
+    // cuộn hết trang để kích hoạt reveal + lazy images
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
+    await page.waitForLoadState('networkidle');
+    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) errors.push(`[${name}] tràn ngang`);
+    const noLabel = await page.evaluate(() => [...document.querySelectorAll('a.icon-btn,button.icon-btn')].filter(b => !b.getAttribute('aria-label')).length);
+    if (noLabel) errors.push(`[${name}] ${noLabel} nút icon thiếu aria-label`);
+    const broken = await page.evaluate(() => [...document.querySelectorAll('img')].filter(i => i.complete && !i.naturalWidth).map(i => i.src));
+    broken.forEach(s => errors.push(`[${name}] ảnh lỗi ${s}`));
+    if (name === 'mobile' || name === 'desktop') await page.screenshot({ path: `${out}/smoke-${name}.png`, fullPage: true });
+
+    if (name === 'desktop') {
+      // lọc demo
+      await page.getByRole('button', { name: 'Game' }).click();
+      const shown = await page.locator('.card:not([hidden])').count();
+      if (shown !== 3) errors.push(`[filter] Game hiện ${shown} thẻ, cần 3`);
+      await page.getByRole('button', { name: 'Tất cả' }).click();
+      // form: gửi trống -> báo lỗi tại chỗ
+      await page.locator('#dat-hang').scrollIntoViewIfNeeded();
+      await page.getByRole('button', { name: 'Gửi đơn' }).click();
+      if (await page.locator('[aria-invalid="true"]').count() < 4) errors.push('[form] thiếu báo lỗi khi bỏ trống');
+      await page.getByLabel('SĐT / Zalo').fill('123');
+      await page.getByLabel('Họ tên').fill('Nguyễn Văn B');
+      await page.getByRole('radio', { name: 'Video AI' }).check({ force: true });
+      if (!(await page.getByLabel('Thời lượng').isVisible())) errors.push('[form] không hiện trường Video');
+      await page.getByLabel('Môn *', { exact: true }).selectOption('Toán');
+      await page.getByLabel('Lớp *', { exact: true }).selectOption('Lớp 10');
+      await page.getByLabel('Bạn cần gì?').fill('Video giới thiệu bài Mệnh đề');
+      await page.getByRole('button', { name: 'Gửi đơn' }).click();
+      if (await page.locator('#doneDlg[open]').count()) errors.push('[form] chấp nhận SĐT sai');
+      await page.getByLabel('SĐT / Zalo').fill('0901 234 567');
+      await page.getByRole('button', { name: 'Gửi đơn' }).click();
+      await page.locator('#doneDlg[open]').waitFor({ timeout: 3000 }).catch(() => errors.push('[form] không mở hộp thoại'));
+      const txt = await page.locator('#dlgText').textContent();
+      if (!/Loại: Video AI/.test(txt) || !/Thời lượng/.test(txt) || /Bộ sách/.test(txt)) errors.push('[form] nội dung đơn sai: ' + txt);
+      await page.screenshot({ path: `${out}/smoke-dialog.png` });
+      await page.getByRole('button', { name: 'Đóng' }).click();
+      console.log('Đơn mẫu:\n' + txt);
+    }
+    await page.close();
+  }
+  await browser.close();
+  console.log(errors.length ? errors.join('\n') : 'SMOKE OK');
+  process.exit(errors.length ? 1 : 0);
+})();

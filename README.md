@@ -1,18 +1,44 @@
-# EduAI Studio – Trang đặt hàng Giáo án, Game AI, Video AI
+# EduAI Studio
 
-Trang web tĩnh (1 file `index.html`) gồm: giới thiệu dịch vụ, danh mục dự án để khách dùng thử, form đăng ký đơn hàng, liên hệ Zalo/Facebook.
+Trang giới thiệu và nhận đặt hàng **Giáo án, Game AI, Video AI**, có lưới demo để khách chơi thử.
 
-## Sửa thông tin
-Mở `index.html`, tìm khối `CONFIG` và `PROJECTS` trong thẻ `<script>` cuối file:
-- `brand`, `zalo`, `facebook`, `messenger`, `github`: thông tin liên hệ.
-- `sheetEndpoint`: URL Google Apps Script để đơn tự lưu vào Google Sheets (xem `apps-script.gs`).
-- `PROJECTS`: thêm/bớt dự án. `demo: true` nghĩa là link dùng thử `https://nhatv0.github.io/<repo>/`.
+**Link:** https://nhatv0.github.io/eduai-studio/
 
-## Đơn hàng đi đâu?
-1. Khách điền form → web tạo **mã đơn** và nội dung đơn, tự sao chép vào bộ nhớ tạm.
-2. Khách bấm **Gửi qua Zalo** / **Messenger** và dán nội dung.
-3. Nếu đã cài `sheetEndpoint`, đơn còn được lưu tự động vào Google Sheets (kể cả khi khách không nhắn).
+## Có gì trong trang
+- Hero kèm 2 băng ảnh demo chạy ngang (dừng khi rê chuột, tắt khi máy bật "giảm chuyển động").
+- 3 dịch vụ: bấm mũi tên thì form tự chọn đúng loại.
+- 8 demo, lọc theo Game, Tương tác, Học liệu. Bấm vào thẻ để mở bản chơi thử.
+- Form đặt hàng: kiểm tra lỗi ngay tại ô, tạo mã đơn, sao chép nội dung đơn, gửi qua Zalo hoặc Messenger. Nếu cài thêm thì đơn tự lưu vào Google Sheets.
 
-## Đưa lên mạng bằng GitHub Pages
-Đẩy các file lên một repo công khai → Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
-Trang sẽ có địa chỉ `https://nhatv0.github.io/<tên-repo>/`.
+## Cấu trúc
+```
+index.html          toàn bộ trang (CSS/JS nội tuyến, 18 icon Lucide)
+assets/*.webp       8 ảnh chụp demo (960×600)
+assets/og.jpg       ảnh chia sẻ mạng xã hội (1200×630)
+apps-script.gs      mã Google Apps Script lưu đơn vào Google Sheets
+scripts/smoke.cjs   kiểm tra tự động (Playwright)
+robots.txt, sitemap.xml
+.claude/skills/     webapp-director, webapp-ui-design, webapp-build-ship
+```
+
+## Sửa nội dung
+Trong `index.html`, tìm khối `CONFIG` và `DEMOS` ở cuối file:
+- `CONFIG`: tên thương hiệu, số Zalo, Facebook, Messenger, `sheetEndpoint`.
+- `DEMOS`: mỗi demo có `slug` (tên repo, link là `https://nhatv0.github.io/<slug>/`), `cat` (`game`, `interactive` hoặc `lesson`), `title`, `sub`. Thêm `feature:true` để thẻ hiện cỡ lớn.
+- Ảnh của demo đặt ở `assets/<slug>.webp`, kích thước 960×600.
+
+## Lưu đơn vào Google Sheets
+Làm theo hướng dẫn ở đầu file `apps-script.gs`, sau đó dán URL Web App vào `CONFIG.sheetEndpoint`.
+
+## Chạy và kiểm tra trên máy
+```bash
+python3 -m http.server 4173
+```
+```bash
+node scripts/smoke.cjs http://localhost:4173/
+```
+Script kiểm tra: không có lỗi console hay request lỗi, không tràn ngang ở 360, 390, 768 và 1280px, nút icon có nhãn, bộ lọc chạy đúng, luồng đặt hàng chạy trọn vẹn.
+
+## Deploy và quay về bản cũ
+Trang chạy trên GitHub Pages (nhánh `main`, thư mục `/`): đẩy code lên là 1–2 phút sau trang tự cập nhật.
+Muốn quay về bản trước, chạy `git revert <commit>` rồi đẩy lên.
