@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!--
+Mẫu ảnh thương hiệu EduAI Studio. Mở bằng tham số URL:
+  ?type=cover|og|square|portrait  &title=...  &sub=...  &img=code-combat-shortquest  &tag=Game
+Xuất PNG: node brand/render.cjs  (xem README trong brand/)
+-->
+<html lang="vi"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0d;--s2:#1d1d20;--border:#2a2a2e;--text:#f2f1ec;--muted:#a3a3aa;--accent:#d7ff3d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Be Vietnam Pro",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.art{position:relative;overflow:hidden;background:
+  radial-gradient(circle at 78% 40%,rgba(215,255,61,.13),transparent 45%),
+  radial-gradient(circle at 10% 110%,rgba(215,255,61,.06),transparent 40%),var(--bg)}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at 70% 45%,#000,transparent 70%)}
+.brand{display:flex;align-items:center;gap:.4em;font-weight:800;letter-spacing:-.03em}
+.brand svg{width:1.45em;height:1.45em}
+.brand span{color:var(--accent)}
+h1{font-weight:800;letter-spacing:-.04em;line-height:1.04}
+h1 em{font-style:normal;color:var(--accent)}
+.muted{color:var(--muted)}
+.chips{display:flex;gap:.5em;flex-wrap:wrap}
+.chips b{font-weight:600;border:1.5px solid var(--border);border-radius:999px;padding:.35em .9em;color:var(--text)}
+.chips b:first-child{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.shot{border-radius:18px;overflow:hidden;border:1.5px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -20px rgba(0,0,0,.9);background:var(--s2)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.foot{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:.45em;background:var(--s2);border:1.5px solid var(--border);border-radius:999px;padding:.5em 1em}
+.pill i{width:.6em;height:.6em;border-radius:50%;background:var(--accent);display:inline-block}
+
+/* ---------- cover 1640x624 (vùng an toàn giữa ~1100px) ---------- */
+.cover{width:1640px;height:624px}
+.cover .txt{position:absolute;left:325px;top:92px;width:600px;display:grid;gap:26px}
+.cover .brand{font-size:34px}
+.cover h1{font-size:68px}
+.cover .chips{font-size:22px}
+.cover .s1{position:absolute;left:915px;top:70px;width:440px;height:275px;transform:rotate(-3deg)}
+.cover .s2{position:absolute;left:1010px;top:300px;width:320px;height:206px;transform:rotate(4deg)}
+.cover .s3{position:absolute;left:885px;top:350px;width:250px;height:156px;transform:rotate(-6deg)}
+
+/* ---------- og 1200x630 ---------- */
+.og{width:1200px;height:630px}
+.og .txt{position:absolute;left:70px;top:70px;width:520px;display:grid;gap:30px}
+.og .brand{font-size:34px}
+.og h1{font-size:72px}
+.og .chips{font-size:22px}
+.og .s1{position:absolute;left:600px;top:60px;width:560px;height:350px;transform:rotate(-2deg)}
+.og .s2{position:absolute;left:640px;top:360px;width:300px;height:188px;transform:rotate(-5deg)}
+.og .s3{position:absolute;left:900px;top:380px;width:270px;height:170px;transform:rotate(4deg)}
+
+/* ---------- post (square 1080x1080 / portrait 1080x1350) ---------- */
+.post{width:1080px;padding:72px;display:flex;flex-direction:column;gap:44px}
+.square{height:1080px}.portrait{height:1350px}
+.post .brand{font-size:36px}
+.post .shot{width:100%;aspect-ratio:16/10;flex:none}
+.portrait .shot{aspect-ratio:16/11}
+.post .tagline{font-size:26px;font-weight:600;color:var(--accent);margin-bottom:12px}
+.post h1{font-size:76px}
+.portrait h1{font-size:92px}
+.post .sub{font-size:32px;margin-top:16px}
+.post .foot{margin-top:auto;font-size:26px}
+.post .foot:first-of-type{margin-top:0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#d7ff3d"/><g transform="translate(0 1)" fill="#0c0c0d"><path d="M18 31c11-5 22-4 31 3v41c-9-6-20-7-31-3z"/><path d="M82 31c-11-5-22-4-31 3v41c9-6 20-7 31-3z"/></g><path transform="translate(0 1)" d="M43 44.5v19a2 2 0 0 0 3 1.7l15-9.5a2 2 0 0 0 0-3.4l-15-9.5a2 2 0 0 0-3 1.7z" fill="#d7ff3d"/><path d="M73 11.5l1.7 4.6 4.6 1.7-4.6 1.7L73 24.1l-1.7-4.6-4.6-1.7 4.6-1.7z" fill="#0c0c0d"/></symbol></svg>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const type = q.get("type") || "cover";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const A = n => `../assets/${n}.webp`;
+const brand = `<div class="brand"><svg><use href="#logo"/></svg>EduAI <span>Studio</span></div>`;
+const head = `Học liệu số<br><em>làm riêng</em><br>cho lớp bạn.`;
+const chips = `<div class="chips"><b>Giáo án</b><b>Game AI</b><b>Video AI</b></div>`;
+const shots = ["code-combat-shortquest","WORDQUESTKIDS","nha-may-du-lieu-game"].map((n,i)=>`<div class="shot s${i+1}"><img src="${A(n)}"></div>`).join("");
+const R = document.getElementById("root");
+if (type === "cover" || type === "og") {
+  R.innerHTML = `<div class="art ${type}"><div class="grid-bg"></div>${shots}<div class="txt">${brand}<h1>${head}</h1>${chips}</div></div>`;
+} else {
+  const img = q.get("img") || "code-combat-shortquest";
+  R.innerHTML = `<div class="art post ${type}"><div class="grid-bg"></div>
+    <div class="foot">${brand}<span class="pill"><i></i>${esc(q.get("tag") || "Demo mới")}</span></div>
+    <div class="shot"><img src="${A(img)}"></div>
+    <div><div class="tagline">${esc(q.get("kicker") || "Chơi thử miễn phí")}</div>
+      <h1>${esc(q.get("title") || "Code Combat")}</h1>
+      <p class="sub muted">${esc(q.get("sub") || "Game luyện Python lớp 10 · đấu 1v1")}</p></div>
+    <div class="foot muted"><span>nhatv0.github.io/eduai-studio</span><span>Zalo 0852 007 710</span></div></div>`;
+}
+</script></body></html>

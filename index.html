@@ -22,7 +22,8 @@ Nghiệm thu: 0 lỗi console; không tràn ngang ở 360px; mọi nút icon có
 <meta property="og:description" content="Chơi thử demo, đặt hàng trong 1 phút." />
 <meta property="og:image" content="https://nhatv0.github.io/eduai-studio/assets/og.jpg" />
 <meta property="og:url" content="https://nhatv0.github.io/eduai-studio/" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d7ff3d'/%3E%3Cpath d='M16 7l2.2 6.8L25 16l-6.8 2.2L16 25l-2.2-6.8L7 16l6.8-2.2z' fill='%230c0c0d'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="brand/mark.svg" />
+<link rel="apple-touch-icon" href="brand/avatar-180.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -85,8 +86,8 @@ p{margin:0}
 .top.scrolled{border-bottom-color:var(--border)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{display:flex;align-items:center;gap:var(--space-2);font-weight:800;font-size:var(--text-lg);letter-spacing:-.02em}
-.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-contrast);display:grid;place-items:center}
-.logo-mark .ic{width:18px;height:18px;fill:currentColor;stroke:none}
+.logo-mark{width:34px;height:34px;flex:none;display:block}
+.wm{font-style:normal;color:var(--accent)}
 .top nav{display:flex;gap:var(--space-2);align-items:center}
 
 /* ============ Hero ============ */
@@ -254,6 +255,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:v
 
 <!-- Lucide icon sprite (ISC license) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#d7ff3d"/><g transform="translate(0 1)" fill="#0c0c0d"><path d="M18 31c11-5 22-4 31 3v41c-9-6-20-7-31-3z"/><path d="M82 31c-11-5-22-4-31 3v41c9-6 20-7 31-3z"/></g><path transform="translate(0 1)" d="M43 44.5v19a2 2 0 0 0 3 1.7l15-9.5a2 2 0 0 0 0-3.4l-15-9.5a2 2 0 0 0-3 1.7z" fill="#d7ff3d"/><path d="M73 11.5l1.7 4.6 4.6 1.7-4.6 1.7L73 24.1l-1.7-4.6-4.6-1.7 4.6-1.7z" fill="#0c0c0d"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
@@ -276,7 +278,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:v
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="EduAI Studio, về đầu trang"><span class="logo-mark"><svg class="ic"><use href="#i-spark"/></svg></span><span class="brand">EduAI Studio</span></a>
+    <a class="logo" href="#" aria-label="EduAI Studio, về đầu trang"><svg class="logo-mark" aria-hidden="true"><use href="#i-logo"/></svg><span>EduAI <em class="wm">Studio</em></span></a>
     <nav aria-label="Điều hướng">
       <a class="btn btn-ghost icon-btn" href="#demo" aria-label="Xem demo" data-tip="Demo"><svg class="ic"><use href="#i-grid"/></svg></a>
       <a class="btn btn-ghost icon-btn js-zalo" href="#" target="_blank" rel="noopener" aria-label="Nhắn Zalo" data-tip="Zalo"><svg class="ic"><use href="#i-chat"/></svg></a>
