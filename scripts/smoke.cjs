@@ -20,6 +20,8 @@ const out = process.argv[3] || '.';
     if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) errors.push(`[${name}] tràn ngang`);
     const noLabel = await page.evaluate(() => [...document.querySelectorAll('a.icon-btn,button.icon-btn')].filter(b => !b.getAttribute('aria-label')).length);
     if (noLabel) errors.push(`[${name}] ${noLabel} nút icon thiếu aria-label`);
+    const flat = await page.locator('.card').evaluateAll(c => c.filter(x => x.offsetHeight < 120).length);
+    if (flat) errors.push(`[${name}] ${flat} thẻ demo bị xẹp`);
     const broken = await page.evaluate(() => [...document.querySelectorAll('img')].filter(i => i.complete && !i.naturalWidth).map(i => i.src));
     broken.forEach(s => errors.push(`[${name}] ảnh lỗi ${s}`));
     if (name === 'mobile' || name === 'desktop') await page.screenshot({ path: `${out}/smoke-${name}.png`, fullPage: true });
@@ -41,6 +43,8 @@ const out = process.argv[3] || '.';
       const shown = await page.locator('.card:not([hidden])').count();
       if (shown !== 3) errors.push(`[filter] Game hiện ${shown} thẻ, cần 3`);
       await page.getByRole('button', { name: 'Tất cả' }).click();
+      const total = await page.locator('.card:not([hidden])').count();
+      if (total !== 7) errors.push(`[filter] Tất cả hiện ${total} thẻ, cần 7`);
       // form: gửi trống -> báo lỗi tại chỗ
       await page.locator('#dat-hang').scrollIntoViewIfNeeded();
       await page.getByRole('button', { name: 'Gửi đơn' }).click();

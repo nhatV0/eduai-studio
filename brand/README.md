@@ -5,7 +5,7 @@
 | Thư mục / file | Có gì |
 |---|---|
 | `logo/` | Logo SVG và PNG nền trong suốt: ngang, dọc, biểu tượng; bản nền tối, nền sáng, đen, trắng. `hoa-tiet.svg` là họa tiết nền |
-| `social/` | Bài đăng 1080×1350 và story 1080×1920 cho 5 demo; 3 ảnh dịch vụ |
+| `social/` | Bài đăng 1080×1350 và story 1080×1920 cho 6 demo; 3 ảnh dịch vụ |
 | `an-pham/` | Khung mở đầu, kết thúc video 1920×1080; danh thiếp 90×54mm; bìa giáo án A4 |
 | `avatar-1000.png`, `fb-cover-1640x624.png` | Ảnh đại diện, ảnh bìa fanpage |
 | `post-launch-*.png`, `post-launch-caption.txt` | Bài ra mắt website |

@@ -10,13 +10,13 @@ Link phụ: https://nhatv0.github.io/eduai-studio/ (GitHub Pages)
 - Hero "cửa sổ sách": logo phóng to, các demo lần lượt hiện trong trang sách, bấm vào để chơi thử. Kèm băng ảnh demo chạy ngang. Có nút dừng chuyển động, và tự tắt khi máy bật "giảm chuyển động".
 - 3 dịch vụ, mỗi ô mang một mảnh của logo: bấm vào ô thì form tự chọn đúng loại.
 - Hỏi đáp cạnh form đặt hàng.
-- 8 demo, lọc theo Game, Tương tác, Học liệu. Bấm vào thẻ để mở bản chơi thử.
+- 7 demo, lọc theo Game, Tương tác, Học liệu. Bấm vào thẻ để mở bản chơi thử.
 - Form đặt hàng: kiểm tra lỗi ngay tại ô, tạo mã đơn, sao chép nội dung đơn, gửi qua Zalo hoặc Messenger. Nếu cài thêm thì đơn tự lưu vào Google Sheets.
 
 ## Cấu trúc
 ```
 index.html          toàn bộ trang (CSS/JS nội tuyến, 18 icon Lucide)
-assets/*.webp       8 ảnh chụp demo (960×600)
+assets/*.webp       ảnh chụp demo (960×600)
 assets/fonts/       Be Vietnam Pro tự lưu (giấy phép OFL)
 assets/og.jpg       ảnh chia sẻ mạng xã hội (1200×630)
 apps-script.gs      mã Google Apps Script lưu đơn vào Google Sheets
@@ -28,7 +28,7 @@ robots.txt, sitemap.xml
 ## Sửa nội dung
 Trong `index.html`, tìm khối `CONFIG` và `DEMOS` ở cuối file:
 - `CONFIG`: tên thương hiệu, số Zalo, Facebook, Messenger, `sheetEndpoint`.
-- `DEMOS`: mỗi demo có `slug` (tên repo, link là `https://nhatv0.github.io/<slug>/`), `cat` (`game`, `interactive` hoặc `lesson`), `title`, `sub`. Thêm `feature:true` để thẻ hiện cỡ lớn.
+- `DEMOS`: mỗi demo có `slug` (tên repo, link là `https://nhatv0.github.io/<slug>/`), `cat` (`game`, `interactive` hoặc `lesson`), `title`, `sub`. Thêm `feature:true` để thẻ hiện cỡ lớn, `hidden:true` để ẩn khỏi trang.
 - Ảnh của demo đặt ở `assets/<slug>.webp`, kích thước 960×600.
 
 ## Lưu đơn vào Google Sheets
