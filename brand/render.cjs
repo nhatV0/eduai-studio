@@ -11,7 +11,7 @@ const DEMOS = [
   ['WORDQUESTKIDS', 'Game', 'WordQuest Kids', 'Đánh vần tiếng Anh tiểu học · 12 ải'],
   ['BAITUONGTACHOA11_BAI12', 'Tương tác', 'Phân Tử 3D', 'Hóa học 11 · Bài 12'],
   ['BienNienSuViet', 'Tương tác', 'Biên Niên Sử Việt', 'Lịch sử · dòng thời gian'],
-  ['Ramdom-strudent_tool', 'Tương tác', 'Gọi Tên Học Sinh', 'Công cụ lớp học · 8 chủ đề'],
+  ['Ramdom-strudent_tool', 'Công cụ', 'Gọi Tên Học Sinh', 'Công cụ lớp học · 8 chủ đề'],
 ];
 const jobs = [
   { file: 'fb-cover-1640x624.png', w: 1640, h: 624, q: 'type=cover' },

@@ -1,7 +1,8 @@
 🚀 EduAI Studio chính thức có website!
 
 Từ hôm nay, thầy cô và phụ huynh có thể:
-🎮 Chơi thử 7 demo: game Python, game tiếng Anh, bài tương tác Hóa, lịch sử Việt Nam…
+🎮 Chơi thử 6 demo: game Python, game tiếng Anh, bài tương tác Hóa, lịch sử Việt Nam…
+🧰 Dùng công cụ gọi tên học sinh ngẫu nhiên ngay trên lớp
 📝 Đặt giáo án chuẩn 5512, game AI, video AI theo đúng môn, đúng lớp
 ⚡ Gửi yêu cầu trong 1 phút, nhận báo giá qua Zalo hoặc Messenger
 

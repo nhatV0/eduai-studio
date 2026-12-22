@@ -3,7 +3,7 @@
 APP_SPEC: EduAI Studio (Lite)
 North Star: Giáo viên/trường xem demo thật trong 1 lần cuộn và gửi yêu cầu Giáo án / Game AI / Video AI trong ≤ 4 bước.
 Người dùng & thiết bị: giáo viên, nhà trường, trung tâm; điện thoại và máy tính.
-IN: hero "cửa sổ sách" (logo phóng to, demo hiện trong trang sách) + băng ảnh demo; 3 dịch vụ; hỏi đáp; lưới demo có lọc (chỉ link dùng thử); form đặt hàng (mã đơn, Zalo/Messenger, Google Sheets tùy chọn); liên hệ.
+IN: hero "cửa sổ sách" (logo phóng to, demo hiện trong trang sách) + băng ảnh demo; 3 dịch vụ; hỏi đáp; lưới demo có lọc (chỉ link dùng thử); mục Công cụ mở dùng ngay; form đặt hàng (mã đơn, Zalo/Messenger, Google Sheets tùy chọn); liên hệ.
 OUT (để sau): bảng giá, đánh giá khách hàng, đa ngôn ngữ, chế độ sáng.
 Chế độ: Lite — 1 file HTML + assets/*.webp, không build — trang giới thiệu tĩnh, deploy GitHub Pages.
 Hướng giao diện: nền than ấm, chữ trắng ngà, một màu nhấn xanh chanh cho hành động; thẻ phẳng viền mảnh bo 16px;
@@ -98,6 +98,14 @@ p{margin:0}
 .logo-mark{width:34px;height:34px;flex:none;display:block}
 .wm{font-style:normal;color:var(--accent)}
 .top nav{display:flex;gap:var(--space-2);align-items:center}
+.tool-btn{height:44px;padding:0 var(--space-4);font-size:var(--text-sm)}
+@media (max-width:600px){.tool-btn{width:44px;padding:0}.tool-btn span{display:none}}
+@media (max-width:480px){
+  .top nav{gap:var(--space-1)}
+  .top nav .btn{width:40px;height:40px}
+  .logo{font-size:1rem;gap:6px}
+  .logo-mark{width:30px;height:30px}
+}
 
 /* ============ Hero ============ */
 .hero{padding:var(--space-12) 0 var(--space-12)}
@@ -213,6 +221,18 @@ section{padding:var(--space-16) 0}
 @media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.card.feature{grid-column:auto;grid-row:auto;aspect-ratio:16/11}.card.feature h3{font-size:var(--text-lg)}}
 
+/* Công cụ: mỗi công cụ một hàng ngang, ảnh lớn bên trái */
+.tools{display:grid;gap:var(--space-4)}
+.tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:transform var(--dur-base) var(--ease-out),border-color var(--dur-base)}
+.tool:hover{transform:translateY(-3px);border-color:var(--border-strong)}
+.tool img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover}
+.tool-txt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--space-4);padding:var(--space-10)}
+.tool h3{font-size:var(--text-2xl);font-weight:800}
+.tool p{color:var(--text-muted);max-width:36ch}
+.tool .btn{margin-top:var(--space-2)}
+.tool:hover .btn{background:#e6ff7d}
+@media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}.tool-txt{padding:var(--space-5)}}
+
 /* ============ Order ============ */
 .order{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"intro form" "faq form";grid-template-rows:auto 1fr;column-gap:var(--space-12);row-gap:var(--space-10);align-items:start}
 .order-intro{grid-area:intro}.form{grid-area:form}.faq{grid-area:faq}
@@ -315,6 +335,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:var(
   <symbol id="p-book" viewBox="17 27 66 50"><path d="M18 32c11-5 22-4 31 3v41c-9-6-20-7-31-3zM82 32c-11-5-22-4-31 3v41c9-6 20-7 31-3z"/></symbol>
   <symbol id="p-play" viewBox="42 42 21 26"><path d="M43 45.5v19a2 2 0 0 0 3 1.7l15-9.5a2 2 0 0 0 0-3.4l-15-9.5a2 2 0 0 0-3 1.7z"/></symbol>
   <symbol id="p-star" viewBox="66 10.8 14 14"><path d="M73 11.5l1.7 4.6 4.6 1.7-4.6 1.7L73 24.1l-1.7-4.6-4.6-1.7 4.6-1.7z"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14"/><path d="M15 5v14"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
@@ -340,6 +361,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:var(
     <a class="logo" href="#" aria-label="EduAI Studio, về đầu trang"><svg class="logo-mark" aria-hidden="true"><use href="#i-logo"/></svg><span>EduAI <em class="wm">Studio</em></span></a>
     <nav aria-label="Điều hướng">
       <a class="btn btn-ghost icon-btn" href="#demo" aria-label="Xem demo" data-tip="Demo"><svg class="ic"><use href="#i-grid"/></svg></a>
+      <a class="btn btn-ghost tool-btn" href="#cong-cu" aria-label="Công cụ"><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg><span>Công cụ</span></a>
       <a class="btn btn-ghost icon-btn js-zalo" href="#" target="_blank" rel="noopener" aria-label="Nhắn Zalo" data-tip="Zalo"><svg class="ic"><use href="#i-chat"/></svg></a>
       <a class="btn btn-primary icon-btn" href="#dat-hang" aria-label="Đặt hàng" data-tip="Đặt hàng" data-tip-end><svg class="ic"><use href="#i-send"/></svg></a>
     </nav>
@@ -414,6 +436,14 @@ footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:var(
         </div>
       </div>
       <div class="grid" id="grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- CÔNG CỤ -->
+  <section id="cong-cu" aria-labelledby="h-tools">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><h2 id="h-tools">Công cụ cho lớp học</h2></div>
+      <div class="tools" id="tools"></div>
     </div>
   </section>
 
@@ -568,11 +598,14 @@ const DEMOS = [
   { slug:"WORDQUESTKIDS", cat:"game", title:"WordQuest Kids", sub:"Tiếng Anh tiểu học · 12 ải" },
   { slug:"BAITUONGTACHOA11_BAI12", cat:"interactive", title:"Phân Tử 3D", sub:"Hóa học 11 · Bài 12" },
   { slug:"BienNienSuViet", cat:"interactive", title:"Biên Niên Sử Việt", sub:"Lịch sử · dòng thời gian" },
-  { slug:"Ramdom-strudent_tool", cat:"interactive", title:"Gọi Tên Học Sinh", sub:"Công cụ lớp học · 8 chủ đề" },
   { slug:"TinCBT", cat:"lesson", title:"Học liệu Tin học", sub:"THPT · KHBD, PDF" },
   { slug:"SanphamhoctapMaiLe", cat:"lesson", title:"Hồ Sơ Năng Lực", sub:"Giáo án · sản phẩm học tập", hidden:true },
   { slug:"chialopne", cat:"lesson", title:"Chia Lớp, Chia Đội", sub:"Công cụ lớp học", hidden:true },
 ].filter(d => !d.hidden);
+/* Công cụ: hiện ở mục "Công cụ", không nằm trong lưới demo. Ảnh cũng ở assets/<slug>.webp */
+const TOOLS = [
+  { slug:"Ramdom-strudent_tool", title:"Gọi Tên Học Sinh", sub:"Gọi ngẫu nhiên một bạn trong lớp, với 8 chủ đề trò chơi. Dán tên hoặc nhập file Excel là dùng được." },
+];
 const CAT = { game:["i-game","Game"], interactive:["i-layers","Tương tác"], lesson:["i-book","Học liệu"] };
 /* ================================================================== */
 
@@ -633,6 +666,12 @@ $("#grid").innerHTML = DEMOS.map((d, i) => `
     <span class="meta"><span><h3>${esc(d.title)}</h3><span class="sub">${esc(d.sub)}</span><span class="sr-only">, chơi thử trong tab mới</span></span>
       <span class="play" aria-hidden="true">${icon("i-play")}</span></span>
   </a>`).join("") + `<p class="empty" id="empty" hidden>Chưa có demo ở mục này.</p>`;
+$("#tools").innerHTML = TOOLS.map(d => `
+  <a class="tool" data-reveal href="${PAGES + d.slug}/" target="_blank" rel="noopener">
+    <img src="assets/${d.slug}.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+    <span class="tool-txt"><h3>${esc(d.title)}</h3><p>${esc(d.sub)}</p>
+      <span class="btn btn-primary">${icon("i-arrow")}Mở công cụ</span><span class="sr-only">(mở tab mới)</span></span>
+  </a>`).join("");
 $$(".card img").forEach(img => {
   const done = () => { img.classList.add("loaded"); img.closest(".card").classList.add("ready"); };
   if (img.complete && img.naturalWidth) done(); else img.addEventListener("load", done);

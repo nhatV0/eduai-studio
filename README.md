@@ -10,7 +10,8 @@ Link phụ: https://nhatv0.github.io/eduai-studio/ (GitHub Pages)
 - Hero "cửa sổ sách": logo phóng to, các demo lần lượt hiện trong trang sách, bấm vào để chơi thử. Kèm băng ảnh demo chạy ngang. Có nút dừng chuyển động, và tự tắt khi máy bật "giảm chuyển động".
 - 3 dịch vụ, mỗi ô mang một mảnh của logo: bấm vào ô thì form tự chọn đúng loại.
 - Hỏi đáp cạnh form đặt hàng.
-- 7 demo, lọc theo Game, Tương tác, Học liệu. Bấm vào thẻ để mở bản chơi thử.
+- Mục Công cụ (nút "Công cụ" trên đầu trang): sửa ở mảng `TOOLS`.
+- 6 demo, lọc theo Game, Tương tác, Học liệu. Bấm vào thẻ để mở bản chơi thử.
 - Form đặt hàng: kiểm tra lỗi ngay tại ô, tạo mã đơn, sao chép nội dung đơn, gửi qua Zalo hoặc Messenger. Nếu cài thêm thì đơn tự lưu vào Google Sheets.
 
 ## Cấu trúc

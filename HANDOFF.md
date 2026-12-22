@@ -57,10 +57,11 @@ Font: Be Vietnam Pro (400, 600, 800). Icon: Lucide, dạng SVG sprite inline.
 ### Các phần của trang
 1. **Header sticky:**
    - logo `#i-logo` cùng chữ "EduAI *Studio*";
-   - 3 nút icon có tooltip (`data-tip`; nút sát mép phải dùng `data-tip-end` để không bị tràn ngang).
-2. **Hero:** "cửa sổ sách" (`#win`): logo phóng to, ảnh 6 demo game/tương tác lần lượt hiện trong trang sách, bấm để chơi thử; nút `#motionBtn` dừng mọi chuyển động. Bên dưới là 1 dải marquee ảnh demo. Dải có `aria-hidden`, kèm `grid-template-columns:minmax(0,1fr);overflow:hidden` để chống tràn.
+   - nút "Công cụ" (có chữ khi màn hình rộng hơn 600px) và 3 nút icon có tooltip (`data-tip`; nút sát mép phải dùng `data-tip-end` để không bị tràn ngang).
+2. **Hero:** "cửa sổ sách" (`#win`): logo phóng to, ảnh 5 demo game/tương tác lần lượt hiện trong trang sách, bấm để chơi thử; nút `#motionBtn` dừng mọi chuyển động. Bên dưới là 1 dải marquee ảnh demo. Dải có `aria-hidden`, kèm `grid-template-columns:minmax(0,1fr);overflow:hidden` để chống tràn.
 3. **Dịch vụ:** 3 ô màu, mỗi ô một mảnh logo (sách = Giáo án, sao = Game AI, play = Video AI). Cả ô là link `data-pick` chọn sẵn loại đơn.
-4. **`#demo`:** chip lọc (Tất cả / Game / Tương tác / Học liệu) và lưới 7 thẻ. Thẻ đầu là thẻ lớn.
+4. **`#demo`:** chip lọc (Tất cả / Game / Tương tác / Học liệu) và lưới 6 thẻ. Thẻ đầu là thẻ lớn.
+   - Sau lưới là mục **`#cong-cu`** (mảng `TOOLS`): Gọi Tên Học Sinh, repo `Ramdom-strudent_tool`. Nút "Công cụ" trên đầu trang dẫn tới đây.
 5. **`#dat-hang`:** form đặt hàng.
    - Chọn loại bằng tile.
    - Bắt buộc: tên, SĐT, môn, lớp, mô tả.
@@ -92,7 +93,6 @@ Link dạng `https://nhatv0.github.io/<slug>/`, ảnh tại `assets/<slug>.webp`
 | WORDQUESTKIDS | game |
 | BAITUONGTACHOA11_BAI12 | interactive |
 | BienNienSuViet | interactive |
-| Ramdom-strudent_tool | interactive (Gọi Tên Học Sinh) |
 | TinCBT | lesson |
 | SanphamhoctapMaiLe | lesson, `hidden:true` (người dùng chọn ẩn) |
 | chialopne | lesson, `hidden:true` (người dùng chọn ẩn) |
