@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <!--
 Mẫu ảnh thương hiệu EduAI Studio. Mở bằng tham số URL:
-  ?type=cover|og|square|portrait|launch|launch-sq  &title=...  &sub=...  &img=code-combat-shortquest  &tag=Game
+  ?type=cover|og|square|portrait|launch|launch-sq|story|dichvu|video-mo|video-ket|card-truoc|card-sau|bia-giao-an
+  &svc=giao-an|game|video (cho dichvu)  &title=...  &sub=...  &img=code-combat-shortquest  &tag=Game
 Xuất PNG: node brand/render.cjs  (xem README trong brand/)
 -->
 <html lang="vi"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="tokens.css" rel="stylesheet">
 <style>
 :root{--bg:#0c0c0d;--s2:#1d1d20;--border:#2a2a2e;--text:#f2f1ec;--muted:#a3a3aa;--accent:#d7ff3d}
 *{box-sizing:border-box;margin:0}
@@ -16,6 +17,7 @@ body{background:var(--bg);color:var(--text);font-family:"Be Vietnam Pro",sans-se
 .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at 70% 45%,#000,transparent 70%)}
 .brand{display:flex;align-items:center;gap:.4em;font-weight:800;letter-spacing:-.03em}
 .brand svg{width:1.45em;height:1.45em}
+.brand b{font-weight:800;white-space:nowrap}
 .brand span{color:var(--accent)}
 h1{font-weight:800;letter-spacing:-.04em;line-height:1.04}
 h1 em{font-style:normal;color:var(--accent)}
@@ -31,23 +33,19 @@ h1 em{font-style:normal;color:var(--accent)}
 
 /* ---------- cover 1640x624 (vùng an toàn giữa ~1100px) ---------- */
 .cover{width:1640px;height:624px}
-.cover .txt{position:absolute;left:325px;top:92px;width:600px;display:grid;gap:26px}
+.cover .txt{position:absolute;left:290px;top:50%;transform:translateY(-50%);width:640px;display:grid;gap:28px}
 .cover .brand{font-size:34px}
-.cover h1{font-size:68px}
+.cover h1{font-size:76px}
 .cover .chips{font-size:22px}
-.cover .s1{position:absolute;left:915px;top:70px;width:440px;height:275px;transform:rotate(-3deg)}
-.cover .s2{position:absolute;left:1010px;top:300px;width:320px;height:206px;transform:rotate(4deg)}
-.cover .s3{position:absolute;left:885px;top:350px;width:250px;height:156px;transform:rotate(-6deg)}
+.cover .key{position:absolute;left:950px;top:107px;width:410px;height:410px}
 
 /* ---------- og 1200x630 ---------- */
 .og{width:1200px;height:630px}
-.og .txt{position:absolute;left:70px;top:70px;width:520px;display:grid;gap:30px}
-.og .brand{font-size:34px}
-.og h1{font-size:72px}
+.og .txt{position:absolute;left:70px;top:50%;transform:translateY(-50%);width:600px;display:grid;gap:30px}
+.og .brand{font-size:36px}
+.og h1{font-size:78px}
 .og .chips{font-size:22px}
-.og .s1{position:absolute;left:600px;top:60px;width:560px;height:350px;transform:rotate(-2deg)}
-.og .s2{position:absolute;left:640px;top:360px;width:300px;height:188px;transform:rotate(-5deg)}
-.og .s3{position:absolute;left:900px;top:380px;width:270px;height:170px;transform:rotate(4deg)}
+.og .key{position:absolute;left:690px;top:95px;width:440px;height:440px}
 
 /* ---------- post (square 1080x1080 / portrait 1080x1350) ---------- */
 .post{width:1080px;padding:72px;display:flex;flex-direction:column;gap:44px}
@@ -66,7 +64,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .launch{width:1080px;height:1350px;padding:72px;display:flex;flex-direction:column}
 .launch.sq{height:1080px}
 .launch .brand{font-size:36px}
-.launch .new{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}
+.launch .new{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:800}
 .launch .new i{background:var(--bg)}
 .launch h1{font-size:108px;margin-top:56px}
 .launch.sq h1{font-size:96px;margin-top:44px}
@@ -79,21 +77,63 @@ h1 em{font-style:normal;color:var(--accent)}
 .launch .url{background:var(--accent);color:var(--bg);border-radius:999px;padding:.6em 1.1em;font-weight:800;display:inline-flex;gap:.5em;align-items:center}
 .launch .url svg{width:1em;height:1em}
 .launch .svc{font-size:24px;margin-top:22px}
+
+/* ---------- story 1080x1920 (chừa 250px trên, 340px dưới cho giao diện ứng dụng) ---------- */
+.key{display:block}
+.story{width:1080px;height:1920px;padding:250px 80px 340px;display:flex;flex-direction:column}
+.story .brand{font-size:44px}
+.story .key{width:920px;height:920px;margin:56px 0 52px}
+.story h1{font-size:104px}
+.story .sub{font-size:38px;margin-top:20px}
+
+/* ---------- dịch vụ 1080x1350: mỗi dịch vụ một mảnh logo ---------- */
+.dv{position:relative;width:1080px;height:1350px;padding:80px;overflow:hidden;display:flex;flex-direction:column}
+.dv.lime{background:var(--lime);color:var(--than)} .dv.nga{background:var(--nga);color:var(--than)} .dv.than{background:var(--than-2);color:var(--nga)}
+.dv .brand{font-size:38px} .dv.lime .brand span,.dv.nga .brand span{color:inherit}
+.dv h1{font-size:176px;margin-top:70px}
+.dv p{font-size:42px;line-height:1.4;margin-top:34px;max-width:800px}
+.dv .part{position:absolute;right:-70px;bottom:-90px;width:820px;height:690px;fill:var(--than)} .dv.than .part{fill:var(--lime)}
+.dv .url{position:absolute;right:80px;top:92px;font-size:28px;font-weight:600}
+
+/* ---------- video 1920x1080 ---------- */
+.vid{width:1920px;height:1080px;display:grid;align-content:center;padding:0 160px;position:relative;overflow:hidden}
+.vid .brand{font-size:44px} .vid h1{font-size:132px;margin:44px 0 28px;max-width:1150px} .vid .sub{font-size:44px}
+.vid .part{position:absolute;right:-60px;top:190px;width:640px;height:780px;fill:var(--lime)}
+.vid.ket{justify-items:center;text-align:center} .vid.ket .brand{font-size:150px} .vid.ket .sub{margin-top:40px}
+.vid.ket .url{margin-top:70px;background:var(--lime);color:var(--than);font-size:40px;font-weight:800;border-radius:999px;padding:.6em 1.2em}
+
+/* ---------- danh thiếp 90x54mm ở 300dpi ---------- */
+.dt{width:1063px;height:638px;position:relative;overflow:hidden}
+.dt.truoc{background:var(--lime)} .dt.truoc svg{position:absolute;left:50%;top:50%;width:600px;height:600px;transform:translate(-50%,-50%)}
+.dt.sau{background:var(--than);padding:76px;display:flex;flex-direction:column;justify-content:space-between}
+.dt.sau .brand{font-size:64px} .dt.sau p{font-size:32px;color:var(--xam);margin-top:16px} .dt.sau .ct{font-size:34px;line-height:1.55;font-weight:600}
+
+/* ---------- bìa giáo án A4 1240x1754 ---------- */
+.bia{width:1240px;height:1754px;background:#fff;color:var(--than);position:relative;overflow:hidden;padding:110px}
+.bia .brand{font-size:40px} .bia .brand span{color:inherit}
+.bia h1{font-size:124px;margin-top:150px}
+.bia .part{position:absolute;right:0;bottom:0;width:1240px;height:560px}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#d7ff3d"/><g transform="translate(0 1)" fill="#0c0c0d"><path d="M18 31c11-5 22-4 31 3v41c-9-6-20-7-31-3z"/><path d="M82 31c-11-5-22-4-31 3v41c9-6 20-7 31-3z"/></g><path transform="translate(0 1)" d="M43 44.5v19a2 2 0 0 0 3 1.7l15-9.5a2 2 0 0 0 0-3.4l-15-9.5a2 2 0 0 0-3 1.7z" fill="#d7ff3d"/><path d="M73 11.5l1.7 4.6 4.6 1.7-4.6 1.7L73 24.1l-1.7-4.6-4.6-1.7 4.6-1.7z" fill="#0c0c0d"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute"><symbol id="p-book" viewBox="17 27 66 50"><path d="M18 32c11-5 22-4 31 3v41c-9-6-20-7-31-3zM82 32c-11-5-22-4-31 3v41c9-6 20-7 31-3z"/></symbol><symbol id="p-play" viewBox="42 42 21 26"><path d="M43 45.5v19a2 2 0 0 0 3 1.7l15-9.5a2 2 0 0 0 0-3.4l-15-9.5a2 2 0 0 0-3 1.7z"/></symbol><symbol id="p-star" viewBox="66 10.8 14 14"><path d="M73 11.5l1.7 4.6 4.6 1.7-4.6 1.7L73 24.1l-1.7-4.6-4.6-1.7 4.6-1.7z"/></symbol><symbol id="logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#d7ff3d"/><g transform="translate(0 1)" fill="#0c0c0d"><path d="M18 31c11-5 22-4 31 3v41c-9-6-20-7-31-3z"/><path d="M82 31c-11-5-22-4-31 3v41c9-6 20-7 31-3z"/></g><path transform="translate(0 1)" d="M43 44.5v19a2 2 0 0 0 3 1.7l15-9.5a2 2 0 0 0 0-3.4l-15-9.5a2 2 0 0 0-3 1.7z" fill="#d7ff3d"/><path d="M73 11.5l1.7 4.6 4.6 1.7-4.6 1.7L73 24.1l-1.7-4.6-4.6-1.7 4.6-1.7z" fill="#0c0c0d"/></symbol></svg>
 <div id="root"></div>
 <script>
 const q = new URLSearchParams(location.search);
 const type = q.get("type") || "cover";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const A = n => `../assets/${n}.webp`;
-const brand = `<div class="brand"><svg><use href="#logo"/></svg>EduAI <span>Studio</span></div>`;
+const brand = `<div class="brand"><svg><use href="#logo"/></svg><b>EduAI <span>Studio</span></b></div>`;
 const head = `Học liệu số<br><em>làm riêng</em><br>cho lớp bạn.`;
 const chips = `<div class="chips"><b>Giáo án</b><b>Game AI</b><b>Video AI</b></div>`;
-const shots = ["code-combat-shortquest","WORDQUESTKIDS","nha-may-du-lieu-game"].map((n,i)=>`<div class="shot s${i+1}"><img src="${A(n)}"></div>`).join("");
+// Cửa sổ sách: logo phóng to, ảnh demo hiện trong hai trang sách
+const key = n => `<svg class="key" viewBox="0 0 100 100"><defs><clipPath id="cp"><path d="M18 32c11-5 22-4 31 3v41c-9-6-20-7-31-3zM82 32c-11-5-22-4-31 3v41c9-6 20-7 31-3z"/></clipPath></defs><rect width="100" height="100" rx="26" fill="#d7ff3d"/><g clip-path="url(#cp)"><rect width="100" height="100" fill="#0c0c0d"/><image href="${A(n)}" x="8.6" y="26" width="83.2" height="52" preserveAspectRatio="xMidYMid slice"/></g><path d="M43 45.5v19a2 2 0 0 0 3 1.7l15-9.5a2 2 0 0 0 0-3.4l-15-9.5a2 2 0 0 0-3 1.7z" fill="#d7ff3d" stroke="#0c0c0d" stroke-width="1.4" paint-order="stroke"/><path d="M73 11.5l1.7 4.6 4.6 1.7-4.6 1.7L73 24.1l-1.7-4.6-4.6-1.7 4.6-1.7z" fill="#0c0c0d"/></svg>`;
+const part = p => `<svg class="part"><use href="#p-${p}"/></svg>`;
+const SVC = {
+  "giao-an":["lime","book","Giáo án","Theo CV 5512, đủ ba bộ sách. Kèm slide, phiếu học tập."],
+  game:["nga","star","Game AI","Mở trên web, không cần cài. AI chấm bài, có bảng xếp hạng."],
+  video:["than","play","Video AI","Kịch bản, giọng đọc Việt, phụ đề. Khung ngang hoặc dọc."] };
 const R = document.getElementById("root");
 if (type === "cover" || type === "og") {
-  R.innerHTML = `<div class="art ${type}"><div class="grid-bg"></div>${shots}<div class="txt">${brand}<h1>${head}</h1>${chips}</div></div>`;
+  R.innerHTML = `<div class="art ${type}"><div class="grid-bg"></div>${key(q.get("img")||"code-combat-shortquest")}<div class="txt">${brand}<h1>${head}</h1>${chips}</div></div>`;
 } else if (type === "launch" || type === "launch-sq") {
   R.innerHTML = `<div class="art launch ${type==="launch-sq"?"sq":""}"><div class="grid-bg"></div>
     <div class="foot">${brand}<span class="pill new"><i></i>Mới ra mắt</span></div>
@@ -101,6 +141,21 @@ if (type === "cover" || type === "og") {
     ${type==="launch"?`<p class="sub muted">Chơi thử demo, rồi đặt giáo án, game AI, video AI cho lớp bạn chỉ trong 1 phút.</p>`:""}
     <div class="stage"><div class="shot desk"><img src="shots/site-desktop.webp"></div><div class="shot mob"><img src="shots/site-mobile.webp"></div></div>
         <div class="bar" style="margin-top:28px"><span class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>eduaistudio.pages.dev</span><span class="muted">Zalo 0852 007 710</span></div></div>`;
+} else if (type === "story") {
+  R.innerHTML = `<div class="art story"><div class="grid-bg"></div>${brand}${key(q.get("img")||"code-combat-shortquest")}<h1>${esc(q.get("title")||"Code Combat")}</h1><p class="sub muted">${esc(q.get("sub")||"Game luyện Python lớp 10 · đấu 1v1")}</p></div>`;
+} else if (type === "dichvu") {
+  const [c, p, name, sub] = SVC[q.get("svc") || "giao-an"];
+  R.innerHTML = `<div class="dv ${c}">${brand}<h1>${name}</h1><p>${sub}</p>${part(p)}<span class="url">eduaistudio.pages.dev</span></div>`;
+} else if (type === "video-mo") {
+  R.innerHTML = `<div class="art vid">${brand}<h1>${esc(q.get("title")||"Tên bài học")}</h1><p class="sub muted">${esc(q.get("sub")||"Môn · Lớp")}</p>${part("play")}</div>`;
+} else if (type === "video-ket") {
+  R.innerHTML = `<div class="art vid ket">${brand}<p class="sub muted">Học liệu số làm riêng cho lớp bạn.</p><span class="url">eduaistudio.pages.dev</span></div>`;
+} else if (type === "card-truoc") {
+  R.innerHTML = `<div class="dt truoc"><svg><use href="#logo"/></svg></div>`;
+} else if (type === "card-sau") {
+  R.innerHTML = `<div class="dt sau"><div>${brand}<p>Giáo án, game AI, video AI làm riêng.</p></div><div class="ct">Zalo 0852 007 710<br>eduaistudio.pages.dev</div></div>`;
+} else if (type === "bia-giao-an") {
+  R.innerHTML = `<div class="bia">${brand}<h1>Kế hoạch<br>bài dạy</h1><svg class="part" viewBox="0 0 1240 560" preserveAspectRatio="none"><path fill="#d7ff3d" d="M0 90C230-20 450 0 607 150V560H0zM1240 90C1010-20 790 0 633 150V560h607z"/></svg></div>`;
 } else {
   const img = q.get("img") || "code-combat-shortquest";
   R.innerHTML = `<div class="art post ${type}"><div class="grid-bg"></div>

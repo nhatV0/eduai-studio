@@ -3,11 +3,11 @@
 APP_SPEC: EduAI Studio (Lite)
 North Star: Giáo viên/trường xem demo thật trong 1 lần cuộn và gửi yêu cầu Giáo án / Game AI / Video AI trong ≤ 4 bước.
 Người dùng & thiết bị: giáo viên, nhà trường, trung tâm; điện thoại và máy tính.
-IN: hero + băng ảnh demo chạy; 3 dịch vụ; lưới demo có lọc (chỉ link dùng thử); form đặt hàng (mã đơn, Zalo/Messenger, Google Sheets tùy chọn); liên hệ.
+IN: hero "cửa sổ sách" (logo phóng to, demo hiện trong trang sách) + băng ảnh demo; 3 dịch vụ; hỏi đáp; lưới demo có lọc (chỉ link dùng thử); form đặt hàng (mã đơn, Zalo/Messenger, Google Sheets tùy chọn); liên hệ.
 OUT (để sau): bảng giá, đánh giá khách hàng, đa ngôn ngữ, chế độ sáng.
 Chế độ: Lite — 1 file HTML + assets/*.webp, không build — trang giới thiệu tĩnh, deploy GitHub Pages.
 Hướng giao diện: nền than ấm, chữ trắng ngà, một màu nhấn xanh chanh cho hành động; thẻ phẳng viền mảnh bo 16px;
-  ảnh demo thật chiếm phần lớn thẻ; Be Vietnam Pro; icon Lucide nét 1.75; chuyển động chỉ transform/opacity.
+  ảnh demo thật chiếm phần lớn thẻ; Be Vietnam Pro (tự lưu ở assets/fonts); mỗi dịch vụ dùng một mảnh của logo: trang sách = Giáo án, ngôi sao = Game AI, nút play = Video AI; icon Lucide nét 1.75; chuyển động chỉ transform/opacity.
 Nghiệm thu: 0 lỗi console; không tràn ngang ở 360px; mọi nút icon có aria-label; tương phản chữ ≥ 4.5:1.
 -->
 <html lang="vi">
@@ -25,10 +25,18 @@ Nghiệm thu: 0 lỗi console; không tràn ngang ở 360px; mọi nút icon có
 <link rel="canonical" href="https://eduaistudio.pages.dev/" />
 <link rel="icon" type="image/svg+xml" href="brand/mark.svg" />
 <link rel="apple-touch-icon" href="brand/avatar-180.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="preload" href="assets/fonts/bvp-latin-800.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/bvp-vietnamese-800.woff2" as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"EduAI Studio","url":"https://eduaistudio.pages.dev/","logo":"https://eduaistudio.pages.dev/brand/avatar-1000.png","slogan":"Học liệu số làm riêng cho lớp bạn.","description":"Nhận làm giáo án, game học tập AI và video AI theo yêu cầu.","sameAs":["https://www.facebook.com/profile.php?id=61578508379232"]}
+</script>
 <style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(assets/fonts/bvp-vietnamese-400.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(assets/fonts/bvp-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url(assets/fonts/bvp-vietnamese-600.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url(assets/fonts/bvp-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;font-display:swap;src:url(assets/fonts/bvp-vietnamese-800.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;font-display:swap;src:url(assets/fonts/bvp-latin-800.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* ============ Design tokens ============ */
 :root{
   --bg:#0c0c0d; --surface:#151517; --surface-2:#1d1d20; --border:#2a2a2e; --border-strong:#3a3a40;
@@ -92,14 +100,37 @@ p{margin:0}
 .top nav{display:flex;gap:var(--space-2);align-items:center}
 
 /* ============ Hero ============ */
-.hero{padding:var(--space-16) 0 var(--space-12)}
-.eyebrow{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-sm);color:var(--text-muted);border:1px solid var(--border);border-radius:var(--radius-full);padding:6px 14px 6px 10px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(215,255,61,.15);animation:pulse 2.4s var(--ease-out) infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(215,255,61,0)}}
-.hero h1{font-size:var(--text-3xl);font-weight:800;margin:var(--space-5) 0 var(--space-4);max-width:13ch}
+.hero{padding:var(--space-12) 0 var(--space-12)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--space-12);align-items:center}
+.hero h1{font-size:var(--text-3xl);font-weight:800;margin:0 0 var(--space-5);max-width:11ch;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero .lead{color:var(--text-muted);font-size:var(--text-lg);max-width:42ch}
+.hero .lead{color:var(--text-muted);font-size:var(--text-lg);max-width:36ch}
 .hero-cta{display:flex;gap:var(--space-3);margin-top:var(--space-8);align-items:center}
+
+/* Cửa sổ sách: logo phóng to, trang sách là khung xem demo thật */
+.win{justify-self:end;width:min(100%,430px)}
+.win-link{display:block;border-radius:26%;transition:transform var(--dur-slow) var(--ease-out)}
+.win-link:hover{transform:rotate(-1.5deg) scale(1.015)}
+.win svg.book{display:block;width:100%;height:auto}
+.win image{opacity:0;transition:opacity 700ms var(--ease-out)}
+.win image.on{opacity:1}
+.win .pages,.win .bplay,.win .bstar{transform-box:view-box}
+.win .pages{transform-origin:50px 50px;animation:openBook 800ms 150ms var(--ease-out) backwards}
+.win .bplay{transform-origin:50px 55px;animation:popIn 420ms 750ms var(--ease-out) backwards;transition:transform var(--dur-base) var(--ease-out)}
+.win .bstar{transform-origin:73px 17.8px;animation:popIn 420ms 950ms var(--ease-out) backwards;transition:transform var(--dur-slow) var(--ease-out)}
+.win-link:hover .bplay{transform:scale(1.12)}
+.win-link:hover .bstar{transform:rotate(90deg)}
+@keyframes openBook{from{transform:scaleX(.04)}}
+@keyframes popIn{from{transform:scale(0)}}
+.win-cap{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-top:var(--space-4)}
+.win-cap b{display:block;font-weight:600;line-height:1.3}
+.win-cap span span{color:var(--text-muted);font-size:var(--text-sm)}
+@media (max-width:820px){
+  .hero{padding-top:var(--space-8)}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-10)}
+  .win{justify-self:start;width:min(100%,360px)}
+}
+.paused .track{animation-play-state:paused}
 
 /* marquee of real demo screenshots */
 .marquee{margin-top:var(--space-12);display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;gap:var(--space-4);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -115,23 +146,31 @@ p{margin:0}
 section{padding:var(--space-16) 0}
 .sec-head{display:flex;align-items:end;justify-content:space-between;gap:var(--space-6);margin-bottom:var(--space-8);flex-wrap:wrap}
 .sec-head h2{font-size:var(--text-2xl);font-weight:800}
-.kicker{font-size:var(--text-sm);color:var(--accent);font-weight:600;margin-bottom:var(--space-2);display:block}
 
-/* Services: divided list, not cards */
-.svc-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--border)}
-.svc{padding:var(--space-6) var(--space-6) var(--space-6) 0;display:flex;flex-direction:column;gap:var(--space-4);border-bottom:1px solid var(--border)}
-.svc + .svc{padding-left:var(--space-6);border-left:1px solid var(--border)}
-.svc-top{display:flex;align-items:center;justify-content:space-between}
-.svc-num{font-size:var(--text-sm);color:var(--text-muted);font-variant-numeric:tabular-nums}
-.svc h3{font-size:var(--text-xl);font-weight:700;display:flex;align-items:center;gap:var(--space-3)}
-.svc h3 .ic{color:var(--accent)}
-.tags{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-.tags span{font-size:var(--text-xs);color:var(--text-muted);border:1px solid var(--border);border-radius:var(--radius-full);padding:3px 10px}
-.svc .icon-btn .ic{transition:transform var(--dur-base) var(--ease-out)}
-.svc .icon-btn:hover .ic{transform:translate(2px,-2px)}
+/* Dịch vụ: mỗi ô mang một mảnh của logo */
+.svc-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+.svc{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;min-height:380px;padding:var(--space-6);border-radius:var(--radius-lg);transition:transform var(--dur-base) var(--ease-out)}
+.svc:hover{transform:translateY(-4px)}
+.svc-lime{background:var(--accent);color:var(--accent-contrast)}
+.svc-ivory{background:var(--text);color:var(--bg)}
+.svc-coal{background:var(--surface-2);color:var(--text)}
+.svc-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+.svc h3{font-size:clamp(1.6rem,2.6vw,2rem);font-weight:800}
+.svc p{margin-top:var(--space-3);max-width:26ch;font-size:var(--text-base);line-height:1.5}
+.svc-coal p{color:#c9c9ce}
+.svc-go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--bg);color:var(--text)}
+.svc-coal .svc-go{background:var(--accent);color:var(--bg)}
+.svc-go .ic{transition:transform var(--dur-base) var(--ease-out)}
+.svc:hover .svc-go .ic{transform:translate(2px,-2px)}
+.svc-part{position:absolute;z-index:-1;right:-26px;bottom:-34px;width:250px;height:210px;fill:var(--bg);transform-origin:70% 70%;transition:transform var(--dur-slow) var(--ease-out)}
+.svc-coal .svc-part{fill:var(--accent)}
+.svc:hover .svc-part{transform:scale(1.06) rotate(-3deg)}
+@media (max-width:980px){.svc{min-height:350px}.svc-part{width:200px;height:170px}}
 @media (max-width:820px){
   .svc-list{grid-template-columns:minmax(0,1fr)}
-  .svc,.svc + .svc{padding:var(--space-5) 0;border-left:0}
+  .svc{min-height:210px;padding:var(--space-5)}
+  .svc p{max-width:min(24ch,62%)}
+  .svc-part{width:150px;height:126px;right:-14px;bottom:-16px}
 }
 
 /* Filters */
@@ -146,14 +185,15 @@ section{padding:var(--space-16) 0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
 .card{position:relative;border-radius:var(--radius-md);overflow:hidden;background:var(--surface);border:1px solid var(--border);aspect-ratio:16/11;isolation:isolate;transition:transform var(--dur-base) var(--ease-out),border-color var(--dur-base),opacity var(--dur-base)}
 .card.feature{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.grid[data-f="all"] .card:last-of-type{grid-column:span 2;aspect-ratio:auto}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform var(--dur-slow) var(--ease-out),opacity var(--dur-slow);opacity:0}
 .card img.loaded{opacity:1}
 .card::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--surface) 30%,var(--surface-2) 50%,var(--surface) 70%);background-size:300% 100%;animation:shimmer 1.4s linear infinite;z-index:-1}
 .card.ready::before{animation:none}
 @keyframes shimmer{to{background-position:-150% 0}}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,13,0) 40%,rgba(12,12,13,.92) 100%);pointer-events:none}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,13,0) 34%,rgba(12,12,13,.82) 72%,rgba(12,12,13,.96) 100%);pointer-events:none}
 .card .meta{position:absolute;left:var(--space-4);right:var(--space-4);bottom:var(--space-4);z-index:2;display:flex;align-items:end;justify-content:space-between;gap:var(--space-3)}
-.card h3{font-size:var(--text-lg);font-weight:700;letter-spacing:-.02em}
+.card h3{font-size:var(--text-lg);font-weight:800;letter-spacing:-.02em}
 .card.feature h3{font-size:var(--text-2xl)}
 .card .sub{font-size:var(--text-sm);color:#d4d4d8;margin-top:2px}
 .card .play{flex:none;width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--accent-contrast);display:grid;place-items:center;transform:scale(.85);opacity:.0;transition:transform var(--dur-base) var(--ease-out),opacity var(--dur-base)}
@@ -168,12 +208,22 @@ section{padding:var(--space-16) 0}
 .card .fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--text-muted);z-index:-1}
 .card .fallback .ic{width:40px;height:40px}
 .empty{grid-column:1/-1;text-align:center;color:var(--text-muted);padding:var(--space-12) 0}
-@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.card.feature{grid-column:auto;grid-row:auto;aspect-ratio:16/11}.card.feature h3{font-size:var(--text-lg)}}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid[data-f="all"] .card:last-of-type{aspect-ratio:32/11}}
+@media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.grid[data-f="all"] .card:last-of-type{grid-column:auto;aspect-ratio:16/11}.card.feature{grid-column:auto;grid-row:auto;aspect-ratio:16/11}.card.feature h3{font-size:var(--text-lg)}}
 
 /* ============ Order ============ */
-.order{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--space-12);align-items:start}
-@media (max-width:900px){.order{grid-template-columns:minmax(0,1fr);gap:var(--space-8)}}
+.order{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"intro form" "faq form";grid-template-rows:auto 1fr;column-gap:var(--space-12);row-gap:var(--space-10);align-items:start}
+.order-intro{grid-area:intro}.form{grid-area:form}.faq{grid-area:faq}
+@media (max-width:900px){.order{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "form" "faq";grid-template-rows:none;row-gap:var(--space-8)}}
+.faq h3{font-size:var(--text-xl);font-weight:800;margin-bottom:var(--space-3)}
+.faq details{border-top:1px solid var(--border)}
+.faq details:last-child{border-bottom:1px solid var(--border)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:52px;padding:var(--space-3) 0;cursor:pointer;list-style:none;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{color:var(--text-muted);transition:transform var(--dur-base) var(--ease-out)}
+.faq summary:hover .ic{color:var(--accent)}
+.faq details[open] summary .ic{transform:rotate(45deg)}
+.faq details p{color:var(--text-muted);padding:0 var(--space-8) var(--space-4) 0;max-width:52ch}
 .order-intro p{color:var(--text-muted);margin-top:var(--space-3);max-width:36ch}
 .contacts{display:flex;gap:var(--space-2);margin-top:var(--space-6);flex-wrap:wrap}
 .steps{list-style:none;margin:var(--space-8) 0 0;padding:0;display:grid;gap:var(--space-3);counter-reset:s}
@@ -236,8 +286,11 @@ dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:100;background:var(--text);color:var(--bg);font-weight:600;font-size:var(--text-sm);padding:12px 18px;border-radius:var(--radius-full);transform:translate(-50%,16px);opacity:0;visibility:hidden;transition:transform var(--dur-base) var(--ease-out),opacity var(--dur-base),visibility var(--dur-base)}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 .float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;width:56px;height:56px;box-shadow:0 12px 30px -8px rgba(215,255,61,.45)}
-footer{border-top:1px solid var(--border);padding:var(--space-8) 0 var(--space-16);color:var(--text-muted);font-size:var(--text-sm)}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap}
+footer{border-top:1px solid var(--border);padding:var(--space-16) 0 calc(var(--space-24) + env(safe-area-inset-bottom));color:var(--text-muted);font-size:var(--text-sm)}
+footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:var(--space-8);flex-wrap:wrap}
+.foot-logo{display:flex;align-items:center;gap:.28em;font-size:clamp(2.2rem,8vw,5rem);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--text);margin-bottom:var(--space-4)}
+.foot-logo svg{width:1.25em;height:1.25em;flex:none}
+
 
 /* ============ Reveal on scroll ============ */
 .js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);transition-delay:var(--d,0ms)}
@@ -257,7 +310,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:v
 <!-- Lucide icon sprite (ISC license) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#d7ff3d"/><g transform="translate(0 1)" fill="#0c0c0d"><path d="M18 31c11-5 22-4 31 3v41c-9-6-20-7-31-3z"/><path d="M82 31c-11-5-22-4-31 3v41c9-6 20-7 31-3z"/></g><path transform="translate(0 1)" d="M43 44.5v19a2 2 0 0 0 3 1.7l15-9.5a2 2 0 0 0 0-3.4l-15-9.5a2 2 0 0 0-3 1.7z" fill="#d7ff3d"/><path d="M73 11.5l1.7 4.6 4.6 1.7-4.6 1.7L73 24.1l-1.7-4.6-4.6-1.7 4.6-1.7z" fill="#0c0c0d"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+  <symbol id="p-book" viewBox="17 27 66 50"><path d="M18 32c11-5 22-4 31 3v41c-9-6-20-7-31-3zM82 32c-11-5-22-4-31 3v41c9-6 20-7 31-3z"/></symbol>
+  <symbol id="p-play" viewBox="42 42 21 26"><path d="M43 45.5v19a2 2 0 0 0 3 1.7l15-9.5a2 2 0 0 0 0-3.4l-15-9.5a2 2 0 0 0-3 1.7z"/></symbol>
+  <symbol id="p-star" viewBox="66 10.8 14 14"><path d="M73 11.5l1.7 4.6 4.6 1.7-4.6 1.7L73 24.1l-1.7-4.6-4.6-1.7 4.6-1.7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14"/><path d="M15 5v14"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
@@ -291,44 +347,54 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:v
 <main>
   <!-- HERO -->
   <section class="hero" aria-labelledby="h-hero">
-    <div class="wrap">
-      <span class="eyebrow" data-reveal><span class="dot" aria-hidden="true"></span>Nhận đơn mỗi ngày</span>
-      <h1 id="h-hero" data-reveal style="--d:60ms">Học liệu số <em>làm riêng</em> cho lớp bạn.</h1>
-      <p class="lead" data-reveal style="--d:120ms">Giáo án, game học tập AI, video AI. Chơi thử trước, đặt hàng sau.</p>
-      <div class="hero-cta" data-reveal style="--d:180ms">
-        <a class="btn btn-primary" href="#dat-hang"><svg class="ic"><use href="#i-send"/></svg>Đặt hàng</a>
-        <a class="btn btn-ghost icon-btn" href="#demo" aria-label="Chơi thử demo" data-tip="Chơi thử"><svg class="ic"><use href="#i-play"/></svg></a>
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="h-hero">Học liệu số <em>làm riêng</em> cho lớp bạn.</h1>
+        <p class="lead">Giáo án, game học tập AI, video AI. Chơi thử trước, đặt hàng sau.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#dat-hang"><svg class="ic"><use href="#i-send"/></svg>Đặt hàng</a>
+          <a class="btn btn-ghost icon-btn" href="#demo" aria-label="Xem tất cả demo" data-tip="Tất cả demo"><svg class="ic"><use href="#i-grid"/></svg></a>
+        </div>
+      </div>
+      <div class="win" id="win">
+        <a class="win-link" id="winLink" href="https://nhatv0.github.io/code-combat-shortquest/" target="_blank" rel="noopener" aria-label="Chơi thử Code Combat (mở tab mới)">
+          <svg class="book" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><clipPath id="cpPages"><path d="M18 32c11-5 22-4 31 3v41c-9-6-20-7-31-3zM82 32c-11-5-22-4-31 3v41c9-6 20-7 31-3z"/></clipPath></defs>
+            <rect width="100" height="100" rx="26" fill="#d7ff3d"/>
+            <g class="pages"><g clip-path="url(#cpPages)"><rect x="17" y="26" width="66" height="52" fill="#0c0c0d"/><g id="winImgs"></g></g></g>
+            <path class="bplay" fill="#d7ff3d" stroke="#0c0c0d" stroke-width="1.4" paint-order="stroke" d="M43 45.5v19a2 2 0 0 0 3 1.7l15-9.5a2 2 0 0 0 0-3.4l-15-9.5a2 2 0 0 0-3 1.7z"/>
+            <path class="bstar" fill="#0c0c0d" d="M73 11.5l1.7 4.6 4.6 1.7-4.6 1.7L73 24.1l-1.7-4.6-4.6-1.7 4.6-1.7z"/>
+          </svg>
+        </a>
+        <div class="win-cap"><span><b id="winTitle">Code Combat</b><span id="winSub">Python lớp 10 · đấu 1v1</span></span>
+          <button class="btn btn-ghost icon-btn sm" id="motionBtn" type="button" aria-label="Dừng chuyển động" data-tip="Dừng" data-tip-end><svg class="ic"><use href="#i-pause"/></svg></button></div>
       </div>
     </div>
-    <div class="marquee" aria-hidden="true" data-reveal style="--d:240ms">
+    <div class="marquee" aria-hidden="true">
       <div class="track" id="track1"></div>
-      <div class="track rev" id="track2"></div>
     </div>
   </section>
 
   <!-- SERVICES -->
   <section aria-labelledby="h-svc" style="padding-top:var(--space-8)">
     <div class="wrap">
-      <div class="sec-head" data-reveal><div><span class="kicker">Dịch vụ</span><h2 id="h-svc">Ba thứ mình làm</h2></div></div>
+      <div class="sec-head" data-reveal><h2 id="h-svc">Ba thứ mình làm</h2></div>
       <div class="svc-list">
-        <article class="svc" data-reveal>
-          <div class="svc-top"><span class="svc-num">01</span>
-            <a class="btn btn-ghost icon-btn sm" href="#dat-hang" data-pick="giao-an" aria-label="Đặt giáo án" data-tip="Đặt giáo án" data-tip-end><svg class="ic"><use href="#i-arrow"/></svg></a></div>
-          <h3><svg class="ic ic-lg"><use href="#i-book"/></svg>Giáo án</h3>
-          <div class="tags"><span>CV 5512</span><span>KNTT · CTST · CD</span><span>Slide</span><span>Phiếu học tập</span></div>
-        </article>
-        <article class="svc" data-reveal style="--d:80ms">
-          <div class="svc-top"><span class="svc-num">02</span>
-            <a class="btn btn-ghost icon-btn sm" href="#dat-hang" data-pick="game" aria-label="Đặt game AI" data-tip="Đặt game" data-tip-end><svg class="ic"><use href="#i-arrow"/></svg></a></div>
-          <h3><svg class="ic ic-lg"><use href="#i-game"/></svg>Game AI</h3>
-          <div class="tags"><span>Web, không cài</span><span>Chạy offline</span><span>Chấm bằng AI</span><span>Bảng xếp hạng</span></div>
-        </article>
-        <article class="svc" data-reveal style="--d:160ms">
-          <div class="svc-top"><span class="svc-num">03</span>
-            <a class="btn btn-ghost icon-btn sm" href="#dat-hang" data-pick="video" aria-label="Đặt video AI" data-tip="Đặt video" data-tip-end><svg class="ic"><use href="#i-arrow"/></svg></a></div>
-          <h3><svg class="ic ic-lg"><use href="#i-film"/></svg>Video AI</h3>
-          <div class="tags"><span>Kịch bản</span><span>Giọng đọc Việt</span><span>16:9 · 9:16</span><span>Phụ đề</span></div>
-        </article>
+        <a class="svc svc-lime" href="#dat-hang" data-pick="giao-an" data-reveal>
+          <div class="svc-top"><h3>Giáo án</h3><span class="svc-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <p>Theo CV 5512, đủ ba bộ sách. Kèm slide, phiếu học tập.</p>
+          <svg class="svc-part" aria-hidden="true"><use href="#p-book"/></svg>
+        </a>
+        <a class="svc svc-ivory" href="#dat-hang" data-pick="game" data-reveal style="--d:80ms">
+          <div class="svc-top"><h3>Game AI</h3><span class="svc-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <p>Mở trên web, không cần cài. AI chấm bài, có bảng xếp hạng.</p>
+          <svg class="svc-part" aria-hidden="true"><use href="#p-star"/></svg>
+        </a>
+        <a class="svc svc-coal" href="#dat-hang" data-pick="video" data-reveal style="--d:160ms">
+          <div class="svc-top"><h3>Video AI</h3><span class="svc-go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <p>Kịch bản, giọng đọc Việt, phụ đề. Khung ngang hoặc dọc.</p>
+          <svg class="svc-part" aria-hidden="true"><use href="#p-play"/></svg>
+        </a>
       </div>
     </div>
   </section>
@@ -337,7 +403,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:v
   <section id="demo" aria-labelledby="h-demo">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <div><span class="kicker">Demo</span><h2 id="h-demo">Chơi thử ngay</h2></div>
+        <h2 id="h-demo">Chơi thử ngay</h2>
         <div class="filters" role="group" aria-label="Lọc demo">
           <button class="chip" aria-pressed="true" data-filter="all"><svg class="ic"><use href="#i-grid"/></svg>Tất cả</button>
           <button class="chip" aria-pressed="false" data-filter="game"><svg class="ic"><use href="#i-game"/></svg>Game</button>
@@ -345,7 +411,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:v
           <button class="chip" aria-pressed="false" data-filter="lesson"><svg class="ic"><use href="#i-book"/></svg>Học liệu</button>
         </div>
       </div>
-      <div class="grid" id="grid" aria-live="polite"></div>
+      <div class="grid" id="grid" data-f="all" aria-live="polite"></div>
     </div>
   </section>
 
@@ -353,9 +419,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:v
   <section id="dat-hang" aria-labelledby="h-order">
     <div class="wrap order">
       <div class="order-intro" data-reveal>
-        <span class="kicker">Đặt hàng</span>
         <h2 id="h-order" style="font-size:var(--text-2xl);font-weight:800">Kể mình nghe bạn cần gì.</h2>
-        <p>Phản hồi qua Zalo trong ngày.</p>
+        <p>Nhận đơn mỗi ngày, phản hồi qua Zalo trong ngày.</p>
         <div class="contacts">
           <a class="btn btn-ghost icon-btn js-zalo" href="#" target="_blank" rel="noopener" aria-label="Nhắn Zalo" data-tip="Zalo"><svg class="ic"><use href="#i-chat"/></svg></a>
           <a class="btn btn-ghost icon-btn js-fb" href="#" target="_blank" rel="noopener" aria-label="Fanpage Facebook" data-tip="Facebook"><svg class="ic"><use href="#i-fb"/></svg></a>
@@ -436,13 +501,24 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:v
           <button class="btn btn-primary" type="submit" id="submitBtn"><svg class="ic" id="submitIc"><use href="#i-send"/></svg><span>Gửi đơn</span></button>
         </div>
       </form>
+
+      <div class="faq" data-reveal>
+        <h3>Hay được hỏi</h3>
+        <details name="faq"><summary>Cần chuẩn bị gì trước khi đặt?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Tên bài, môn, lớp và mục đích dùng: dạy, thi GVG hay hội giảng. Có ý tưởng hoặc link tham khảo thì gửi kèm.</p></details>
+        <details name="faq"><summary>Giá bao nhiêu?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Tùy nội dung và khối lượng. Bạn gửi đơn, mình báo giá qua Zalo, hai bên chốt rồi mới làm.</p></details>
+        <details name="faq"><summary>Có được xem trước không?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Có. Bạn xem bản nháp và góp ý trước khi nhận bản hoàn chỉnh.</p></details>
+        <details name="faq"><summary>Game chạy trên máy nào?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Điện thoại, máy tính, máy chiếu, chỉ cần trình duyệt. Muốn chạy offline thì ghi rõ trong đơn.</p></details>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year"></span> <span class="brand">EduAI Studio</span></span>
+    <div>
+      <div class="foot-logo"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>EduAI <em class="wm">Studio</em></span></div>
+      <p>Học liệu số làm riêng cho lớp bạn. © <span id="year"></span></p>
+    </div>
     <div class="contacts" style="margin:0">
       <a class="btn btn-ghost icon-btn sm js-zalo" href="#" target="_blank" rel="noopener" aria-label="Zalo" data-tip="Zalo" data-tip-up><svg class="ic"><use href="#i-chat"/></svg></a>
       <a class="btn btn-ghost icon-btn sm js-fb" href="#" target="_blank" rel="noopener" aria-label="Facebook" data-tip="Facebook" data-tip-up data-tip-end><svg class="ic"><use href="#i-fb"/></svg></a>
@@ -505,24 +581,52 @@ $$(".js-zalo").forEach(a => a.href = zaloUrl);
 $$(".js-fb").forEach(a => a.href = CONFIG.facebook);
 $$(".js-msg").forEach(a => a.href = CONFIG.messenger);
 $$(".js-tel").forEach(a => a.href = "tel:" + CONFIG.zalo);
-$$(".brand").forEach(e => e.textContent = CONFIG.brand);
 $("#year").textContent = new Date().getFullYear();
 
 /* Marquee (duplicated set for seamless loop) */
 const shot = d => `<a class="shot" href="${PAGES + d.slug}/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/${d.slug}.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a>`;
-const half = Math.ceil(DEMOS.length / 2);
-const rowA = DEMOS.slice(0, half), rowB = DEMOS.slice(half).concat(DEMOS.slice(0, 1));
-$("#track1").innerHTML = [...rowA, ...rowA, ...rowA, ...rowA].map(shot).join("");
-$("#track2").innerHTML = [...rowB, ...rowB, ...rowB, ...rowB].map(shot).join("");
+$("#track1").innerHTML = [...DEMOS, ...DEMOS].map(shot).join("");
+
+/* Cửa sổ sách: lần lượt mở từng demo trong trang sách của logo */
+const winDemos = DEMOS.filter(d => d.cat !== "lesson");
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
+let winI = 0, paused = calm.matches, hold = false;
+$("#winImgs").innerHTML = `<image x="8.6" y="26" width="83.2" height="52" preserveAspectRatio="xMidYMid slice" class="on" href="assets/${winDemos[0].slug}.webp"/>`;
+function showWin(i) {
+  const d = winDemos[i], box = $("#winImgs");
+  const im = document.createElementNS("http://www.w3.org/2000/svg", "image");
+  for (const [k, v] of Object.entries({ x:8.6, y:26, width:83.2, height:52, preserveAspectRatio:"xMidYMid slice" })) im.setAttribute(k, v);
+  im.addEventListener("load", () => {
+    winI = i;
+    requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add("on")));
+    setTimeout(() => { while (box.children.length > 1) box.firstElementChild.remove(); }, 900);
+    $("#winLink").href = PAGES + d.slug + "/";
+    $("#winLink").setAttribute("aria-label", `Chơi thử ${d.title} (mở tab mới)`);
+    $("#winTitle").textContent = d.title; $("#winSub").textContent = d.sub;
+  });
+  im.addEventListener("error", () => { im.remove(); winI = i; });
+  im.setAttribute("href", `assets/${d.slug}.webp`);
+  box.appendChild(im);
+}
+setInterval(() => { if (!paused && !hold && !document.hidden) showWin((winI + 1) % winDemos.length); }, 4200);
+for (const [ev, v] of [["pointerenter", true], ["pointerleave", false], ["focusin", true], ["focusout", false]]) $("#winLink").addEventListener(ev, () => hold = v);
+function syncMotion() {
+  const b = $("#motionBtn"), t = paused ? "Chạy" : "Dừng";
+  document.documentElement.classList.toggle("paused", paused);
+  b.setAttribute("aria-label", t + " chuyển động"); b.dataset.tip = t;
+  b.querySelector("use").setAttribute("href", paused ? "#i-play" : "#i-pause");
+}
+$("#motionBtn").addEventListener("click", () => { paused = !paused; syncMotion(); });
+syncMotion();
 
 /* Demo grid */
 $("#grid").innerHTML = DEMOS.map((d, i) => `
   <a class="card${d.feature ? " feature" : ""}" data-cat="${d.cat}" data-reveal style="--d:${(i % 3) * 60}ms"
-     href="${PAGES + d.slug}/" target="_blank" rel="noopener" aria-label="Chơi thử ${esc(d.title)} (mở tab mới)">
+     href="${PAGES + d.slug}/" target="_blank" rel="noopener">
     <span class="fallback" aria-hidden="true">${icon("i-image")}</span>
-    <img src="assets/${d.slug}.webp" alt="Màn hình ${esc(d.title)}" width="960" height="600" ${i > 2 ? 'loading="lazy"' : ""} decoding="async">
+    <img src="assets/${d.slug}.webp" alt="" width="960" height="600" ${i > 2 ? 'loading="lazy"' : ""} decoding="async">
     <span class="badge">${icon(CAT[d.cat][0])}${CAT[d.cat][1]}</span>
-    <span class="meta"><span><h3>${esc(d.title)}</h3><span class="sub">${esc(d.sub)}</span></span>
+    <span class="meta"><span><h3>${esc(d.title)}</h3><span class="sub">${esc(d.sub)}</span><span class="sr-only">, chơi thử trong tab mới</span></span>
       <span class="play" aria-hidden="true">${icon("i-play")}</span></span>
   </a>`).join("") + `<p class="empty" id="empty" hidden>Chưa có demo ở mục này.</p>`;
 $$(".card img").forEach(img => {
@@ -532,7 +636,7 @@ $$(".card img").forEach(img => {
 });
 $$(".chip").forEach(b => b.addEventListener("click", () => {
   $$(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  const f = b.dataset.filter; let n = 0;
+  const f = b.dataset.filter; let n = 0; $("#grid").dataset.f = f;
   $$(".card").forEach(c => { const show = f === "all" || c.dataset.cat === f; c.hidden = !show; if (show) { n++; c.classList.add("in"); } });
   $("#empty").hidden = n > 0;
 }));

@@ -25,6 +25,17 @@ const out = process.argv[3] || '.';
     if (name === 'mobile' || name === 'desktop') await page.screenshot({ path: `${out}/smoke-${name}.png`, fullPage: true });
 
     if (name === 'desktop') {
+      // cửa sổ sách tự đổi demo, nút dừng hoạt động
+      const first = await page.locator('#winTitle').textContent();
+      await page.waitForFunction(t => document.querySelector('#winTitle').textContent !== t, first, { timeout: 9000 }).catch(() => errors.push('[hero] không đổi demo'));
+      await page.getByRole('button', { name: 'Dừng chuyển động' }).click();
+      if (!(await page.getByRole('button', { name: 'Chạy chuyển động' }).count())) errors.push('[hero] nút dừng không đổi trạng thái');
+      // bấm ô dịch vụ thì form chọn đúng loại
+      await page.locator('a[data-pick="game"]').click();
+      if (!(await page.getByRole('radio', { name: 'Game AI' }).isChecked())) errors.push('[dịch vụ] không chọn sẵn Game AI');
+      // hỏi đáp mở được
+      await page.getByText('Giá bao nhiêu?').click();
+      if (!(await page.getByText('mình báo giá qua Zalo').isVisible())) errors.push('[hỏi đáp] không mở');
       // lọc demo
       await page.getByRole('button', { name: 'Game' }).click();
       const shown = await page.locator('.card:not([hidden])').count();

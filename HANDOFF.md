@@ -29,6 +29,7 @@ Rollback: dùng `git revert`, hoặc vào Cloudflare → Pages → eduaistudio �
 ## 3. Cấu trúc repo
 ```
 index.html          Toàn bộ site (Lite, 1 file, CSS+JS inline, ~650 dòng). APP_SPEC nằm trong comment đầu file.
+assets/fonts/       Be Vietnam Pro tự lưu, không gọi Google Fonts
 assets/*.webp       8 ảnh chụp demo 960x600; assets/og.jpg 1200x630 (ảnh chia sẻ)
 apps-script.gs      Google Apps Script nhận đơn vào Google Sheets (tuỳ chọn, chưa bật)
 scripts/smoke.cjs   Smoke/E2E Playwright: node scripts/smoke.cjs <url>
@@ -51,20 +52,21 @@ brand/              Bộ nhận diện (xem mục 5)
 | `--accent` (lime) | `#d7ff3d` |
 | `--danger` | `#ff7a7a` |
 
-Font: Be Vietnam Pro. Icon: Lucide, dạng SVG sprite inline.
+Font: Be Vietnam Pro (400, 600, 800). Icon: Lucide, dạng SVG sprite inline.
 
 ### Các phần của trang
 1. **Header sticky:**
    - logo `#i-logo` cùng chữ "EduAI *Studio*";
    - 3 nút icon có tooltip (`data-tip`; nút sát mép phải dùng `data-tip-end` để không bị tràn ngang).
-2. **Hero:** 2 dải marquee ảnh demo. Dải có `aria-hidden`, kèm `grid-template-columns:minmax(0,1fr);overflow:hidden` để chống tràn.
-3. **Dịch vụ:** 3 mục. Nút `data-pick` chọn sẵn loại đơn.
+2. **Hero:** "cửa sổ sách" (`#win`): logo phóng to, ảnh 5 demo game/tương tác lần lượt hiện trong trang sách, bấm để chơi thử; nút `#motionBtn` dừng mọi chuyển động. Bên dưới là 1 dải marquee ảnh demo. Dải có `aria-hidden`, kèm `grid-template-columns:minmax(0,1fr);overflow:hidden` để chống tràn.
+3. **Dịch vụ:** 3 ô màu, mỗi ô một mảnh logo (sách = Giáo án, sao = Game AI, play = Video AI). Cả ô là link `data-pick` chọn sẵn loại đơn.
 4. **`#demo`:** chip lọc (Tất cả / Game / Tương tác / Học liệu) và lưới 8 thẻ. Thẻ đầu là thẻ lớn.
 5. **`#dat-hang`:** form đặt hàng.
    - Chọn loại bằng tile.
    - Bắt buộc: tên, SĐT, môn, lớp, mô tả.
    - Có trường động `.dyn` và phần `<details>` "Thêm chi tiết".
    - Lỗi báo inline qua `aria-invalid`.
+   - Cột trái có mục hỏi đáp `.faq` (4 câu, chưa có bảng giá vì chưa có số liệu giá).
 6. **Dialog, toast, nút Zalo nổi** (nằm trong `<aside>`).
 
 ### Luồng gửi đơn
@@ -133,6 +135,11 @@ Script smoke kiểm tra:
   - Màu: #D7FF3D, #0C0C0D, #1D1D20, #F2F1EC.
   - Font: Be Vietnam Pro.
 
+- **Bổ sung 22/12/2026** (chi tiết trong `brand/README.md`):
+  - `EduAI-Studio-bo-nhan-dien.pdf` (sổ tay, nguồn `guidelines.html`), `tokens.css`;
+  - `logo/` (SVG + PNG đủ bản), `social/` (bài đăng, story, ảnh dịch vụ), `an-pham/` (khung video, danh thiếp, bìa giáo án);
+  - ảnh bìa, og, post ra mắt đã xuất lại theo giao diện web mới.
+
 ## 6. Việc người dùng còn phải TỰ làm
 - [ ] Đổi ảnh đại diện fanpage sang `brand/avatar-1000.png` và ảnh bìa sang `brand/fb-cover-1640x624.png`.
 - [ ] Đăng post ra mắt: ảnh `brand/post-launch-1080x1350.png`, caption `brand/post-launch-caption.txt`, rồi ghim bài.
@@ -141,7 +148,7 @@ Script smoke kiểm tra:
 
 ## 7. Ý tưởng có thể làm tiếp
 - Thêm demo mới: thêm phần tử vào mảng `DEMOS`, thêm ảnh `assets/<slug>.webp` (960×600), rồi push.
-- Thêm bảng giá hoặc mục hỏi đáp (FAQ).
+- Thêm bảng giá (cần người dùng cung cấp mức giá).
 - Gắn tên miền riêng vào Cloudflare Pages (Custom domains).
 - Làm thêm mẫu post cho từng demo bằng `brand/template.html` (type square hoặc portrait).
 - Tích hợp Gemini API (cần API key do người dùng cung cấp).

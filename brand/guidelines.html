@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Sổ tay thương hiệu EduAI Studio. Xuất PDF: node brand/render.cjs pdf -->
+<html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=1600">
+<title>EduAI Studio · Sổ tay thương hiệu</title><link rel="stylesheet" href="tokens.css">
+<style>
+@page{size:1600px 900px;margin:0}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--font);background:var(--than);color:var(--nga);-webkit-print-color-adjust:exact}
+.p{width:1600px;height:900px;padding:90px 100px;position:relative;overflow:hidden;break-after:page;display:flex;flex-direction:column}
+.p:last-child{break-after:auto}
+.lime{background:var(--lime);color:var(--than)}.nga{background:var(--nga);color:var(--than)}.than2{background:var(--than-2)}
+h1{font-size:120px;line-height:1.04;letter-spacing:-.04em;font-weight:800}
+h2{font-size:60px;line-height:1.1;letter-spacing:-.03em;font-weight:800}
+.lead{font-size:26px;line-height:1.5;color:var(--xam);max-width:900px;margin-top:18px}
+.nga .lead{color:var(--xam-dam)}.lime .lead{color:var(--than)}
+.body{flex:1;display:grid;gap:28px;margin-top:48px;min-height:0}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.box{border-radius:24px;display:grid;place-items:center;min-height:0;overflow:hidden;position:relative}
+.box img{display:block;max-width:74%;max-height:70%}
+figure{display:flex;flex-direction:column;gap:14px;min-height:0}figure .box{flex:1}
+figcaption{font-size:20px;line-height:1.4;color:var(--xam)}.nga figcaption{color:var(--xam-dam)}figcaption b{display:block;color:var(--nga);font-weight:600;font-size:22px}.nga figcaption b{color:var(--than)}
+.vien{border:1.5px solid var(--vien)}
+svg.part{width:60%;height:60%}
+.sw{border-radius:24px;padding:30px;display:flex;flex-direction:column;justify-content:end;font-size:21px;line-height:1.5}
+.sw b{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.app{display:flex;gap:24px;align-items:flex-start;margin-top:48px}.app>img{height:500px;border-radius:16px;display:block}.app>div{width:293px;display:grid;gap:24px}.app div img{width:100%;border-radius:12px;display:block}.app img{outline:1.5px solid var(--vien)}
+.full{object-fit:cover;max-width:none!important;max-height:none!important;width:100%;height:100%}
+ul{padding:0;list-style:none;font-size:25px;line-height:1.45;display:grid;gap:16px;align-content:start}
+li{padding-top:16px;border-top:1.5px solid var(--vien)}.nga li{border-color:#d3d2cb}
+.sai{position:absolute;left:18px;top:18px;width:40px;height:40px;border-radius:50%;background:#ff7a7a;color:var(--than);display:grid;place-items:center}
+.sai svg{width:22px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round}
+table{border-collapse:collapse;font-size:23px;width:100%}td,th{text-align:left;padding:15px 0;border-bottom:1.5px solid var(--vien);font-weight:400}th{color:var(--xam);font-weight:600}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="book" viewBox="17 27 66 50"><path d="M18 32c11-5 22-4 31 3v41c-9-6-20-7-31-3zM82 32c-11-5-22-4-31 3v41c9-6 20-7 31-3z"/></symbol><symbol id="play" viewBox="42 42 21 26"><path d="M43 45.5v19a2 2 0 0 0 3 1.7l15-9.5a2 2 0 0 0 0-3.4l-15-9.5a2 2 0 0 0-3 1.7z"/></symbol><symbol id="star" viewBox="66 10.8 14 14"><path d="M73 11.5l1.7 4.6 4.6 1.7-4.6 1.7L73 24.1l-1.7-4.6-4.6-1.7 4.6-1.7z"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol></svg>
+
+<section class="p lime"><img src="logo/ngang-nen-sang.svg" style="width:420px"><h1 style="margin-top:auto">Sổ tay<br>thương hiệu</h1><p class="lead">Cách dùng logo, màu, chữ và hình ảnh của EduAI Studio.</p>
+<svg style="position:absolute;right:-90px;bottom:-110px;width:860px;height:680px;fill:var(--than)"><use href="#book"/></svg></section>
+
+<section class="p"><h2>Ba mảnh ghép, ba dịch vụ</h2><p class="lead">Logo gồm trang sách, ngôi sao và nút play. Mỗi mảnh đại diện cho một dịch vụ, tách ra vẫn nhận ra thương hiệu.</p>
+<div class="body c3">
+<figure><div class="box lime"><svg class="part" fill="#0c0c0d"><use href="#book"/></svg></div><figcaption><b>Giáo án: trang sách</b>Nền xanh chanh, hình than</figcaption></figure>
+<figure><div class="box nga"><svg class="part" fill="#0c0c0d"><use href="#star"/></svg></div><figcaption><b>Game AI: ngôi sao</b>Nền ngà, hình than</figcaption></figure>
+<figure><div class="box than2"><svg class="part" fill="#d7ff3d"><use href="#play"/></svg></div><figcaption><b>Video AI: nút play</b>Nền than nhạt, hình xanh chanh</figcaption></figure></div></section>
+
+<section class="p"><h2>Chọn đúng bản logo</h2><div class="body c3" style="grid-template-rows:1fr 1fr">
+<figure><div class="box vien"><img src="logo/ngang-nen-toi.svg"></div><figcaption>ngang-nen-toi: bản chính</figcaption></figure>
+<figure><div class="box nga"><img src="logo/ngang-nen-sang.svg"></div><figcaption>ngang-nen-sang: giấy, Word, slide trắng</figcaption></figure>
+<figure><div class="box" style="background:#fff"><img src="logo/ngang-den.svg"></div><figcaption>ngang-den: in đen trắng, photo</figcaption></figure>
+<figure><div class="box vien"><img src="logo/doc-nen-toi.svg"></div><figcaption>doc-nen-toi: khung vuông</figcaption></figure>
+<figure><div class="box" style="background:#3f4a7a"><img src="logo/ngang-trang.svg"></div><figcaption>ngang-trang: trên ảnh, video</figcaption></figure>
+<figure><div class="box vien"><img src="logo/bieu-tuong.svg" style="height:130px"></div><figcaption>bieu-tuong: ảnh đại diện, favicon</figcaption></figure></div></section>
+
+<section class="p nga"><h2>Khoảng thở và cỡ nhỏ nhất</h2><div class="body c2">
+<figure><div class="box" style="background:#fff"><div style="position:relative;padding:42px;border:2px dashed #9a9a92"><img src="logo/ngang-nen-sang.svg" style="max-width:none;max-height:none;height:84px;display:block"></div></div><figcaption><b>Chừa mỗi phía bằng nửa chiều cao biểu tượng</b>Không đặt chữ hay hình khác vào vùng này.</figcaption></figure>
+<figure><div class="box" style="background:#fff"><div style="display:flex;align-items:end;gap:90px"><img src="logo/ngang-nen-sang.svg" style="max-width:none;max-height:none;height:24px"><img src="logo/bieu-tuong.svg" style="max-width:none;max-height:none;height:16px"></div></div><figcaption><b>Logo ngang cao từ 24px (6mm), biểu tượng từ 16px (4mm)</b>Nhỏ hơn mức này thì chỉ dùng biểu tượng.</figcaption></figure></div></section>
+
+<section class="p"><h2>Không làm với logo</h2><div class="body c4">
+<figure><div class="box vien"><i class="sai"><svg viewBox="0 0 24 24"><use href="#x"/></svg></i><img src="logo/ngang-nen-toi.svg" style="transform:scaleY(1.7)"></div><figcaption>Kéo giãn, bóp méo</figcaption></figure>
+<figure><div class="box vien"><i class="sai"><svg viewBox="0 0 24 24"><use href="#x"/></svg></i><img src="logo/ngang-nen-toi.svg" style="filter:hue-rotate(150deg)"></div><figcaption>Đổi sang màu khác</figcaption></figure>
+<figure><div class="box nga"><i class="sai"><svg viewBox="0 0 24 24"><use href="#x"/></svg></i><img src="logo/ngang-nen-toi.svg"></div><figcaption>Đặt bản nền tối lên nền sáng</figcaption></figure>
+<figure><div class="box"><i class="sai" style="z-index:2"><svg viewBox="0 0 24 24"><use href="#x"/></svg></i><img class="full" src="../assets/WORDQUESTKIDS.webp" style="position:absolute"><img src="logo/ngang-nen-toi.svg" style="position:relative"></div><figcaption>Đặt trực tiếp lên ảnh nhiều chi tiết</figcaption></figure></div></section>
+
+<section class="p"><h2>Màu</h2><div class="body" style="grid-template-columns:1.1fr 1.7fr .8fr .8fr">
+<div class="sw lime"><b>Xanh chanh</b>#D7FF3D<br>RGB 215 255 61</div><div class="sw vien"><b>Than</b>#0C0C0D<br>RGB 12 12 13</div><div class="sw than2"><b>Than nhạt</b>#1D1D20<br>RGB 29 29 32</div><div class="sw nga"><b>Ngà</b>#F2F1EC<br>RGB 242 241 236</div></div>
+<table style="margin-top:36px"><tr><th>Cặp chữ trên nền</th><th>Tương phản</th><th>Dùng cho</th></tr><tr><td>Ngà trên than</td><td>17,3:1</td><td>Chữ chính trên web, ảnh, video</td></tr><tr><td>Than trên xanh chanh</td><td>17,0:1</td><td>Nút chính, nhãn, khối Giáo án</td></tr><tr><td>Xanh chanh trên ngà hoặc trắng</td><td>1,0:1</td><td>Không dùng làm chữ. Thay bằng than.</td></tr></table></section>
+
+<section class="p nga"><h2>Chữ: Be Vietnam Pro</h2><div class="body" style="grid-template-columns:1.3fr 1fr;gap:80px;align-items:center">
+<div><div style="font-size:150px;font-weight:800;letter-spacing:-.04em;line-height:1.05">Ắ ễ ữ ợ<br>Ghẹ ỷ</div><p class="lead">Miễn phí, đủ dấu tiếng Việt, dùng được trong Word, PowerPoint, Canva.</p></div>
+<ul><li><span style="font-size:52px;font-weight:800;letter-spacing:-.03em">Tiêu đề ExtraBold</span><br>Khít chữ −3%, dòng 1,05 đến 1,1</li><li><span style="font-size:32px;font-weight:600">Nhãn, nút SemiBold</span><br>Khoảng cách chữ bình thường</li><li><span style="font-size:27px">Nội dung Regular</span><br>Dòng 1,5 đến 1,6, tối đa 65 ký tự</li></ul></div></section>
+
+<section class="p"><div style="display:grid;grid-template-columns:1fr 1fr;gap:100px;height:100%;align-items:center"><div><h2>Cửa sổ sách</h2><p class="lead">Phóng to logo và cho sản phẩm thật hiện trong hai trang sách. Đây là hình chủ đạo cho trang web, ảnh bìa và story.</p>
+<ul style="margin-top:36px"><li>Dùng ảnh chụp sản phẩm thật, không dùng ảnh minh họa có sẵn.</li><li>Chủ thể nằm giữa ảnh, vì hai mép sẽ bị cắt.</li><li>Nút play luôn nằm trên cùng và giữ viền than.</li></ul></div>
+<svg viewBox="0 0 100 100" style="width:620px"><defs><clipPath id="cp"><path d="M18 32c11-5 22-4 31 3v41c-9-6-20-7-31-3zM82 32c-11-5-22-4-31 3v41c9-6 20-7 31-3z"/></clipPath></defs><rect width="100" height="100" rx="26" fill="#d7ff3d"/><g clip-path="url(#cp)"><image href="../assets/nha-may-du-lieu-game.webp" x="8.6" y="26" width="83.2" height="52" preserveAspectRatio="xMidYMid slice"/></g><path d="M43 45.5v19a2 2 0 0 0 3 1.7l15-9.5a2 2 0 0 0 0-3.4l-15-9.5a2 2 0 0 0-3 1.7z" fill="#d7ff3d" stroke="#0c0c0d" stroke-width="1.4" paint-order="stroke"/><path d="M73 11.5l1.7 4.6 4.6 1.7-4.6 1.7L73 24.1l-1.7-4.6-4.6-1.7 4.6-1.7z" fill="#0c0c0d"/></svg></div></section>
+
+<section class="p" style="background:#0c0c0d url(logo/hoa-tiet.svg) 0 0/300px"><div style="margin-top:auto;background:var(--than);border-radius:24px;padding:44px 50px;width:820px"><h2>Họa tiết nền</h2><p class="lead">Ba mảnh logo xếp xen kẽ, than nhạt trên than. Dùng cho nền slide, bìa, giấy gói. Chữ luôn đặt trên một khối trơn.</p></div></section>
+
+<section class="p nga"><h2>Giọng nói</h2><p class="lead">Như một đồng nghiệp rành nghề: xưng “mình”, gọi “bạn” hoặc “thầy cô”, câu ngắn, nói thẳng việc.</p><div class="body c2" style="gap:80px">
+<ul><li><b style="font-weight:800">Nên viết</b></li><li>Học liệu số làm riêng cho lớp bạn.</li><li>Chơi thử trước, đặt hàng sau.</li><li>Mở trên web, không cần cài.</li><li>Kể mình nghe bạn cần gì.</li></ul>
+<ul><li><b style="font-weight:800">Không viết</b></li><li>Giải pháp giáo dục đột phá hàng đầu.</li><li>Cam kết học sinh giỏi sau 1 tuần.</li><li>Tích hợp công nghệ AI tiên tiến nhất.</li><li>Số khách hàng, lời khen chưa có thật.</li></ul></div></section>
+
+<section class="p"><h2>Khi đưa vào sử dụng</h2><div class="app"><img src="social/dich-vu-giao-an.png"><img src="social/story-WORDQUESTKIDS.png"><img src="an-pham/bia-giao-an-a4.png"><div><img src="fb-cover-1640x624.png"><img src="an-pham/video-mo-dau.png"><img src="an-pham/danh-thiep-truoc.png"></div></div></section>
+</body></html>
