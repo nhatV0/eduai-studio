@@ -602,9 +602,11 @@ const DEMOS = [
   { slug:"SanphamhoctapMaiLe", cat:"lesson", title:"Hồ Sơ Năng Lực", sub:"Giáo án · sản phẩm học tập", hidden:true },
   { slug:"chialopne", cat:"lesson", title:"Chia Lớp, Chia Đội", sub:"Công cụ lớp học", hidden:true },
 ].filter(d => !d.hidden);
-/* Công cụ: hiện ở mục "Công cụ", không nằm trong lưới demo. Ảnh cũng ở assets/<slug>.webp */
+/* Công cụ: hiện ở mục "Công cụ", không nằm trong lưới demo. url: link riêng nếu không ở GitHub Pages; cta: chữ trên nút. Ảnh cũng ở assets/<slug>.webp */
 const TOOLS = [
   { slug:"Ramdom-strudent_tool", title:"Gọi Tên Học Sinh", sub:"Gọi ngẫu nhiên một bạn trong lớp, với 8 chủ đề trò chơi. Dán tên hoặc nhập file Excel là dùng được." },
+  { slug:"duong-dua-tu-than", title:"Đường Đua Tử Thần", sub:"Trắc nghiệm trực tiếp cho cả lớp. Mỗi đội lái một xe tăng, trả lời đúng thì có xu nâng cấp xe. Học sinh quét mã QR để vào.",
+    url:"https://duong-dua-tu-than.taplamsu.workers.dev/gv", cta:"Mở phòng chơi" },
 ];
 const CAT = { game:["i-game","Game"], interactive:["i-layers","Tương tác"], lesson:["i-book","Học liệu"] };
 /* ================================================================== */
@@ -667,10 +669,10 @@ $("#grid").innerHTML = DEMOS.map((d, i) => `
       <span class="play" aria-hidden="true">${icon("i-play")}</span></span>
   </a>`).join("") + `<p class="empty" id="empty" hidden>Chưa có demo ở mục này.</p>`;
 $("#tools").innerHTML = TOOLS.map(d => `
-  <a class="tool" data-reveal href="${PAGES + d.slug}/" target="_blank" rel="noopener">
+  <a class="tool" data-reveal href="${d.url || PAGES + d.slug + "/"}" target="_blank" rel="noopener">
     <img src="assets/${d.slug}.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
     <span class="tool-txt"><h3>${esc(d.title)}</h3><p>${esc(d.sub)}</p>
-      <span class="btn btn-primary">${icon("i-arrow")}Mở công cụ</span><span class="sr-only">(mở tab mới)</span></span>
+      <span class="btn btn-primary">${icon("i-arrow")}${esc(d.cta || "Mở công cụ")}</span><span class="sr-only">(mở tab mới)</span></span>
   </a>`).join("");
 $$(".card img").forEach(img => {
   const done = () => { img.classList.add("loaded"); img.closest(".card").classList.add("ready"); };

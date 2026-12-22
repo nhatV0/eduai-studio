@@ -49,6 +49,7 @@ const out = process.argv[3] || '.';
       await page.getByRole('banner').getByRole('link', { name: 'Công cụ' }).click();
       await page.waitForFunction(() => Math.abs(document.querySelector('#cong-cu').getBoundingClientRect().top) < 120, null, { timeout: 4000 }).catch(() => errors.push('[công cụ] nút không cuộn tới mục'));
       if (!(await page.locator('#tools a[href$="/Ramdom-strudent_tool/"]').count())) errors.push('[công cụ] thiếu Gọi Tên Học Sinh');
+      if (!(await page.locator('#tools a[href*="duong-dua-tu-than"][href$="/gv"]').count())) errors.push('[công cụ] thiếu Đường Đua Tử Thần');
       if (await page.locator('#grid a[href$="/Ramdom-strudent_tool/"]').count()) errors.push('[công cụ] còn trong lưới demo');
       // form: gửi trống -> báo lỗi tại chỗ
       await page.locator('#dat-hang').scrollIntoViewIfNeeded();

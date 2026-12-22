@@ -61,7 +61,7 @@ Font: Be Vietnam Pro (400, 600, 800). Icon: Lucide, dạng SVG sprite inline.
 2. **Hero:** "cửa sổ sách" (`#win`): logo phóng to, ảnh 5 demo game/tương tác lần lượt hiện trong trang sách, bấm để chơi thử; nút `#motionBtn` dừng mọi chuyển động. Bên dưới là 1 dải marquee ảnh demo. Dải có `aria-hidden`, kèm `grid-template-columns:minmax(0,1fr);overflow:hidden` để chống tràn.
 3. **Dịch vụ:** 3 ô màu, mỗi ô một mảnh logo (sách = Giáo án, sao = Game AI, play = Video AI). Cả ô là link `data-pick` chọn sẵn loại đơn.
 4. **`#demo`:** chip lọc (Tất cả / Game / Tương tác / Học liệu) và lưới 6 thẻ. Thẻ đầu là thẻ lớn.
-   - Sau lưới là mục **`#cong-cu`** (mảng `TOOLS`): Gọi Tên Học Sinh, repo `Ramdom-strudent_tool`. Nút "Công cụ" trên đầu trang dẫn tới đây.
+   - Sau lưới là mục **`#cong-cu`** (mảng `TOOLS`): Gọi Tên Học Sinh (repo `Ramdom-strudent_tool`) và Đường Đua Tử Thần (Cloudflare Workers, nút mở trang giáo viên `/gv`). Nút "Công cụ" trên đầu trang dẫn tới đây.
 5. **`#dat-hang`:** form đặt hàng.
    - Chọn loại bằng tile.
    - Bắt buộc: tên, SĐT, môn, lớp, mô tả.
