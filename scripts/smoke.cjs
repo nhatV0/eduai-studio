@@ -52,6 +52,7 @@ const out = process.argv[3] || '.';
       await page.waitForFunction(() => Math.abs(document.querySelector('#cong-cu').getBoundingClientRect().top) < 120, null, { timeout: 4000 }).catch(() => errors.push('[công cụ] nút không cuộn tới mục'));
       if (!(await page.locator('#tools a[href$="/Ramdom-strudent_tool/"]').count())) errors.push('[công cụ] thiếu Gọi Tên Học Sinh');
       if (!(await page.locator('#tools a[href*="cau-hoi-tuong-tac"][href$="/gv"]').count())) errors.push('[công cụ] thiếu Câu Hỏi Tương Tác');
+      if (!(await page.locator('#tools a[href="https://cham-phieu-pied.vercel.app/"]').count())) errors.push('[công cụ] thiếu Chấm Phiếu');
       if (await page.locator('#grid a[href$="/Ramdom-strudent_tool/"]').count()) errors.push('[công cụ] còn trong lưới demo');
       // bảng giá khóa học: 3 gói, bấm Đăng ký thì form chọn đúng gói và chỉ hỏi trường cần thiết
       const gia = (await page.locator('#plans .price').allTextContents()).join('|');

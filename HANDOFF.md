@@ -62,7 +62,7 @@ Font: Be Vietnam Pro (400, 600, 800). Icon: Lucide, dạng SVG sprite inline.
 3. **Dịch vụ:** 3 ô màu, mỗi ô một mảnh logo (sách = Giáo án, sao = Game AI, play = Video AI). Cả ô là link `data-pick` chọn sẵn loại đơn.
    - Tiếp theo là mục **`#khoa-hoc`**: bảng giá 3 gói Tin học THPT (mảng `COURSES`, giá người dùng chốt 23/12/2026). Nút Đăng ký chọn sẵn loại "Khóa học" và gói trong form. Link đăng ký để dán ở nơi khác: `https://eduaistudio.pages.dev/#khoa-hoc`.
 4. **`#demo`:** chip lọc (Tất cả / Game / Tương tác / Học liệu) và lưới 7 thẻ. Thẻ đầu là thẻ lớn.
-   - Sau lưới là mục **`#cong-cu`** (mảng `TOOLS`): Gọi Tên Học Sinh (repo `Ramdom-strudent_tool`) và Câu Hỏi Tương Tác (repo `question`, 3 trò gồm Đường đua tử thần, `https://cau-hoi-tuong-tac.taplamsu.workers.dev`, nút mở trang giáo viên `/gv`). Nút "Công cụ" trên đầu trang dẫn tới đây.
+   - Sau lưới là mục **`#cong-cu`** (mảng `TOOLS`): Gọi Tên Học Sinh (repo `Ramdom-strudent_tool`) và Câu Hỏi Tương Tác (repo `question`, 3 trò gồm Đường đua tử thần, `https://cau-hoi-tuong-tac.taplamsu.workers.dev`, nút mở trang giáo viên `/gv`), Chấm Phiếu (`https://cham-phieu-pied.vercel.app/`). Nút "Công cụ" trên đầu trang dẫn tới đây.
 5. **`#dat-hang`:** form đặt hàng.
    - Chọn loại bằng tile.
    - Bắt buộc: tên, SĐT, môn, lớp, mô tả. Loại "Khóa học" chỉ hỏi tên, SĐT, gói, lớp (`data-not` để ẩn trường).
