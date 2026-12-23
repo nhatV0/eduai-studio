@@ -44,12 +44,14 @@ const out = process.argv[3] || '.';
       if (shown !== 3) errors.push(`[filter] Game hiện ${shown} thẻ, cần 3`);
       await page.getByRole('button', { name: 'Tất cả' }).click();
       const total = await page.locator('.card:not([hidden])').count();
-      if (total !== 6) errors.push(`[filter] Tất cả hiện ${total} thẻ, cần 6`);
+      if (total !== 7) errors.push(`[filter] Tất cả hiện ${total} thẻ, cần 7`);
+      // Tin học THPT đứng đầu lưới, là thẻ lớn
+      if (!(await page.locator('.card').first().getAttribute('href')).includes('tin-hoc-thpt')) errors.push('[demo] Tin học THPT không đứng đầu');
       // nút Công cụ dẫn tới mục Công cụ, có Gọi Tên Học Sinh và không còn trong lưới demo
       await page.getByRole('banner').getByRole('link', { name: 'Công cụ' }).click();
       await page.waitForFunction(() => Math.abs(document.querySelector('#cong-cu').getBoundingClientRect().top) < 120, null, { timeout: 4000 }).catch(() => errors.push('[công cụ] nút không cuộn tới mục'));
       if (!(await page.locator('#tools a[href$="/Ramdom-strudent_tool/"]').count())) errors.push('[công cụ] thiếu Gọi Tên Học Sinh');
-      if (!(await page.locator('#tools a[href*="duong-dua-tu-than"][href$="/gv"]').count())) errors.push('[công cụ] thiếu Đường Đua Tử Thần');
+      if (!(await page.locator('#tools a[href*="cau-hoi-tuong-tac"][href$="/gv"]').count())) errors.push('[công cụ] thiếu Câu Hỏi Tương Tác');
       if (await page.locator('#grid a[href$="/Ramdom-strudent_tool/"]').count()) errors.push('[công cụ] còn trong lưới demo');
       // form: gửi trống -> báo lỗi tại chỗ
       await page.locator('#dat-hang').scrollIntoViewIfNeeded();

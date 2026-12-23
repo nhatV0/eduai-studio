@@ -29,7 +29,7 @@ robots.txt, sitemap.xml
 ## Sửa nội dung
 Trong `index.html`, tìm khối `CONFIG` và `DEMOS` ở cuối file:
 - `CONFIG`: tên thương hiệu, số Zalo, Facebook, Messenger, `sheetEndpoint`.
-- `DEMOS`: mỗi demo có `slug` (tên repo, link là `https://nhatv0.github.io/<slug>/`), `cat` (`game`, `interactive` hoặc `lesson`), `title`, `sub`. Thêm `feature:true` để thẻ hiện cỡ lớn, `hidden:true` để ẩn khỏi trang.
+- `DEMOS`: mỗi demo có `slug` (tên repo, link là `https://nhatv0.github.io/<slug>/`), `cat` (`game`, `interactive` hoặc `lesson`), `title`, `sub`. Dự án không nằm ở GitHub Pages thì thêm `url`. Thêm `feature:true` để thẻ hiện cỡ lớn, `hidden:true` để ẩn khỏi trang.
 - Ảnh của demo đặt ở `assets/<slug>.webp`, kích thước 960×600.
 
 ## Lưu đơn vào Google Sheets

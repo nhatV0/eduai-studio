@@ -193,6 +193,7 @@ section{padding:var(--space-16) 0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
 .card{position:relative;border-radius:var(--radius-md);overflow:hidden;background:var(--surface);border:1px solid var(--border);aspect-ratio:16/11;isolation:isolate;transition:transform var(--dur-base) var(--ease-out),border-color var(--dur-base),opacity var(--dur-base)}
 .card.feature{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.card.feature.r1{grid-row:auto}
 @media (min-width:981px){.card.w3{grid-column:span 2;aspect-ratio:auto}}
 @media (min-width:601px) and (max-width:980px){.card.w2{grid-column:span 2;aspect-ratio:32/11}.card.feature{grid-row:auto;aspect-ratio:16/10}}
 .card.w3[data-cat="interactive"] img{object-position:center}
@@ -381,7 +382,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:var(
         </div>
       </div>
       <div class="win" id="win">
-        <a class="win-link" id="winLink" href="https://nhatv0.github.io/code-combat-shortquest/" target="_blank" rel="noopener" aria-label="Chơi thử Code Combat (mở tab mới)">
+        <a class="win-link" id="winLink" href="https://tin-hoc-thpt.taplamsu.workers.dev/" target="_blank" rel="noopener" aria-label="Chơi thử Tin học THPT (mở tab mới)">
           <svg class="book" viewBox="0 0 100 100" aria-hidden="true">
             <defs><clipPath id="cpPages"><path d="M18 32c11-5 22-4 31 3v41c-9-6-20-7-31-3zM82 32c-11-5-22-4-31 3v41c9-6 20-7 31-3z"/></clipPath></defs>
             <rect width="100" height="100" rx="26" fill="#d7ff3d"/>
@@ -390,7 +391,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:var(
             <path class="bstar" fill="#0c0c0d" d="M73 11.5l1.7 4.6 4.6 1.7-4.6 1.7L73 24.1l-1.7-4.6-4.6-1.7 4.6-1.7z"/>
           </svg>
         </a>
-        <div class="win-cap"><span><b id="winTitle">Code Combat</b><span id="winSub">Python lớp 10 · đấu 1v1</span></span>
+        <div class="win-cap"><span><b id="winTitle">Tin học THPT</b><span id="winSub">Lớp 10, 11, 12 · ôn thi · chuyên tin</span></span>
           <button class="btn btn-ghost icon-btn sm" id="motionBtn" type="button" aria-label="Dừng chuyển động" data-tip="Dừng" data-tip-end><svg class="ic"><use href="#i-pause"/></svg></button></div>
       </div>
     </div>
@@ -593,7 +594,8 @@ const PAGES = "https://nhatv0.github.io/";
 /* hidden:true = không hiện trên trang (xóa chữ đó để hiện lại).
    Demo: slug = tên repo (link https://nhatv0.github.io/<slug>/), ảnh ở assets/<slug>.webp */
 const DEMOS = [
-  { slug:"code-combat-shortquest", cat:"game", title:"Code Combat", sub:"Python lớp 10 · đấu 1v1", feature:true },
+  { slug:"tin-hoc-thpt", cat:"lesson", title:"Tin học THPT", sub:"Lớp 10, 11, 12 · ôn thi · chuyên tin", url:"https://tin-hoc-thpt.taplamsu.workers.dev/", feature:true },
+  { slug:"code-combat-shortquest", cat:"game", title:"Code Combat", sub:"Python lớp 10 · đấu 1v1" },
   { slug:"nha-may-du-lieu-game", cat:"game", title:"Nhà Máy Dữ Liệu", sub:"Python lớp 10 · bản đồ 2.5D" },
   { slug:"WORDQUESTKIDS", cat:"game", title:"WordQuest Kids", sub:"Tiếng Anh tiểu học · 12 ải" },
   { slug:"BAITUONGTACHOA11_BAI12", cat:"interactive", title:"Phân Tử 3D", sub:"Hóa học 11 · Bài 12" },
@@ -604,9 +606,9 @@ const DEMOS = [
 ].filter(d => !d.hidden);
 /* Công cụ: hiện ở mục "Công cụ", không nằm trong lưới demo. url: link riêng nếu không ở GitHub Pages; cta: chữ trên nút. Ảnh cũng ở assets/<slug>.webp */
 const TOOLS = [
-  { slug:"Ramdom-strudent_tool", title:"Gọi Tên Học Sinh", sub:"Gọi ngẫu nhiên một bạn trong lớp, với 8 chủ đề trò chơi. Dán tên hoặc nhập file Excel là dùng được." },
-  { slug:"duong-dua-tu-than", title:"Đường Đua Tử Thần", sub:"Trắc nghiệm trực tiếp cho cả lớp. Mỗi đội lái một xe tăng, trả lời đúng thì có xu nâng cấp xe. Học sinh quét mã QR để vào.",
-    url:"https://duong-dua-tu-than.taplamsu.workers.dev/gv", cta:"Mở phòng chơi" },
+  { slug:"Ramdom-strudent_tool", title:"Gọi Tên Học Sinh", sub:"Gọi ngẫu nhiên một bạn trong lớp, với 12 chủ đề trò chơi. Dán tên hoặc nhập file Excel là dùng được." },
+  { slug:"cau-hoi-tuong-tac", title:"Câu Hỏi Tương Tác", sub:"Ba trò trắc nghiệm trực tiếp cho cả lớp: Đường đua tử thần, Câu cá và Thế giới hậu tận thế. Học sinh quét mã QR để vào.",
+    url:"https://cau-hoi-tuong-tac.taplamsu.workers.dev/gv", cta:"Mở phòng chơi" },
 ];
 const CAT = { game:["i-game","Game"], interactive:["i-layers","Tương tác"], lesson:["i-book","Học liệu"] };
 /* ================================================================== */
@@ -622,12 +624,15 @@ $$(".js-msg").forEach(a => a.href = CONFIG.messenger);
 $$(".js-tel").forEach(a => a.href = "tel:" + CONFIG.zalo);
 $("#year").textContent = new Date().getFullYear();
 
+/* Link của một dự án: url riêng, hoặc GitHub Pages theo slug */
+const linkOf = d => d.url || PAGES + d.slug + "/";
+
 /* Marquee (duplicated set for seamless loop) */
-const shot = d => `<a class="shot" href="${PAGES + d.slug}/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/${d.slug}.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a>`;
+const shot = d => `<a class="shot" href="${linkOf(d)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/${d.slug}.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a>`;
 $("#track1").innerHTML = [...DEMOS, ...DEMOS].map(shot).join("");
 
 /* Cửa sổ sách: lần lượt mở từng demo trong trang sách của logo */
-const winDemos = DEMOS.filter(d => d.cat !== "lesson");
+const winDemos = DEMOS.filter(d => d.feature || d.cat !== "lesson");
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
 let winI = 0, paused = calm.matches, hold = false;
 $("#winImgs").innerHTML = `<image x="8.6" y="26" width="83.2" height="52" preserveAspectRatio="xMidYMid slice" class="on" href="assets/${winDemos[0].slug}.webp"/>`;
@@ -639,7 +644,7 @@ function showWin(i) {
     winI = i;
     requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add("on")));
     setTimeout(() => { while (box.children.length > 1) box.firstElementChild.remove(); }, 900);
-    $("#winLink").href = PAGES + d.slug + "/";
+    $("#winLink").href = linkOf(d);
     $("#winLink").setAttribute("aria-label", `Chơi thử ${d.title} (mở tab mới)`);
     $("#winTitle").textContent = d.title; $("#winSub").textContent = d.sub;
   });
@@ -661,7 +666,7 @@ syncMotion();
 /* Demo grid */
 $("#grid").innerHTML = DEMOS.map((d, i) => `
   <a class="card${d.feature ? " feature" : ""}" data-cat="${d.cat}" data-reveal style="--d:${(i % 3) * 60}ms"
-     href="${PAGES + d.slug}/" target="_blank" rel="noopener">
+     href="${linkOf(d)}" target="_blank" rel="noopener">
     <span class="fallback" aria-hidden="true">${icon("i-image")}</span>
     <img src="assets/${d.slug}.webp" alt="" width="960" height="600" ${i > 2 ? 'loading="lazy"' : ""} decoding="async">
     <span class="badge">${icon(CAT[d.cat][0])}${CAT[d.cat][1]}</span>
@@ -669,7 +674,7 @@ $("#grid").innerHTML = DEMOS.map((d, i) => `
       <span class="play" aria-hidden="true">${icon("i-play")}</span></span>
   </a>`).join("") + `<p class="empty" id="empty" hidden>Chưa có demo ở mục này.</p>`;
 $("#tools").innerHTML = TOOLS.map(d => `
-  <a class="tool" data-reveal href="${d.url || PAGES + d.slug + "/"}" target="_blank" rel="noopener">
+  <a class="tool" data-reveal href="${linkOf(d)}" target="_blank" rel="noopener">
     <img src="assets/${d.slug}.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
     <span class="tool-txt"><h3>${esc(d.title)}</h3><p>${esc(d.sub)}</p>
       <span class="btn btn-primary">${icon("i-arrow")}${esc(d.cta || "Mở công cụ")}</span><span class="sr-only">(mở tab mới)</span></span>
@@ -688,11 +693,12 @@ $$(".chip").forEach(b => b.addEventListener("click", () => {
 /* Nới rộng vài thẻ để hàng cuối của lưới luôn đầy, dù có bao nhiêu demo */
 function fitGrid() {
   const vis = $$(".card").filter(c => !c.hidden), hasF = vis[0]?.classList.contains("feature");
-  $$(".card").forEach(c => c.classList.remove("w2", "w3"));
+  $$(".card").forEach(c => c.classList.remove("w2", "w3", "r1"));
+  if (hasF && vis.length < 3) vis[0].classList.add("r1");
   const r3 = hasF ? vis.slice(3) : vis, r2 = hasF ? vis.slice(1) : vis;
   if (r3.length > 1 && r3.length % 3) r3.at(-1).classList.add("w3");
   if (r3.length > 1 && r3.length % 3 === 1) r3[0].classList.add("w3");
-  if (r2.length > 1 && r2.length % 2) r2.at(-1).classList.add("w2");
+  if ((hasF || r2.length > 1) && r2.length % 2) r2.at(-1).classList.add("w2");
 }
 fitGrid();
 
