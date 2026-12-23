@@ -14,7 +14,7 @@
  * Bỏ dấu // ở dòng MailApp bên dưới nếu muốn nhận email báo đơn mới.
  */
 const SHEET_NAME = "Don hang";
-const COLUMNS = ["thoigian","ma","loai","ten","sdt","email","donvi","mon","lop",
+const COLUMNS = ["thoigian","ma","loai","ten","sdt","email","donvi","mon","lop","goi",
   "bosach","mau","sobai","kemtheo","theloai","thietbi","ai",
   "thoiluong","tile","phongcach","kichban","mota","han","ngansach","thamkhao","trangthai"];
 

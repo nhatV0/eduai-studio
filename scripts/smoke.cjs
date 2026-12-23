@@ -53,6 +53,21 @@ const out = process.argv[3] || '.';
       if (!(await page.locator('#tools a[href$="/Ramdom-strudent_tool/"]').count())) errors.push('[công cụ] thiếu Gọi Tên Học Sinh');
       if (!(await page.locator('#tools a[href*="cau-hoi-tuong-tac"][href$="/gv"]').count())) errors.push('[công cụ] thiếu Câu Hỏi Tương Tác');
       if (await page.locator('#grid a[href$="/Ramdom-strudent_tool/"]').count()) errors.push('[công cụ] còn trong lưới demo');
+      // bảng giá khóa học: 3 gói, bấm Đăng ký thì form chọn đúng gói và chỉ hỏi trường cần thiết
+      const gia = (await page.locator('#plans .price').allTextContents()).join('|');
+      if (gia !== '299ktrọn khóa|499kmỗi tháng|499kmỗi năm') errors.push('[khóa học] sai giá: ' + gia);
+      await page.getByRole('link', { name: 'Đăng ký khóa Chuyên tin' }).click();
+      if (await page.getByLabel('Gói học').inputValue() !== 'Chuyên tin (499k mỗi năm)') errors.push('[khóa học] không chọn đúng gói');
+      if (await page.getByLabel('Bạn cần gì?').isVisible()) errors.push('[khóa học] còn hỏi mô tả');
+      await page.getByLabel('Họ tên').fill('Trần Thị C');
+      await page.getByLabel('SĐT / Zalo').fill('0901 234 567');
+      await page.getByLabel('Lớp *', { exact: true }).selectOption('Lớp 11');
+      await page.getByRole('button', { name: 'Gửi đơn' }).click();
+      await page.locator('#doneDlg[open]').waitFor({ timeout: 3000 }).catch(() => errors.push('[khóa học] không gửi được đăng ký'));
+      const dk = await page.locator('#dlgText').textContent();
+      if (!/Loại: Khóa học Tin học THPT/.test(dk) || !/Gói học: Chuyên tin \(499k mỗi năm\)/.test(dk) || /Môn:|Mô tả:|Bộ sách:/.test(dk)) errors.push('[khóa học] nội dung đăng ký sai: ' + dk);
+      console.log('Đăng ký mẫu:\n' + dk);
+      await page.getByRole('button', { name: 'Đóng' }).click();
       // form: gửi trống -> báo lỗi tại chỗ
       await page.locator('#dat-hang').scrollIntoViewIfNeeded();
       await page.getByRole('button', { name: 'Gửi đơn' }).click();

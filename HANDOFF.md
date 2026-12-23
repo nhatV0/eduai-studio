@@ -60,14 +60,15 @@ Font: Be Vietnam Pro (400, 600, 800). Icon: Lucide, dạng SVG sprite inline.
    - nút "Công cụ" (có chữ khi màn hình rộng hơn 600px) và 3 nút icon có tooltip (`data-tip`; nút sát mép phải dùng `data-tip-end` để không bị tràn ngang).
 2. **Hero:** "cửa sổ sách" (`#win`): logo phóng to, ảnh 5 demo game/tương tác lần lượt hiện trong trang sách, bấm để chơi thử; nút `#motionBtn` dừng mọi chuyển động. Bên dưới là 1 dải marquee ảnh demo. Dải có `aria-hidden`, kèm `grid-template-columns:minmax(0,1fr);overflow:hidden` để chống tràn.
 3. **Dịch vụ:** 3 ô màu, mỗi ô một mảnh logo (sách = Giáo án, sao = Game AI, play = Video AI). Cả ô là link `data-pick` chọn sẵn loại đơn.
-4. **`#demo`:** chip lọc (Tất cả / Game / Tương tác / Học liệu) và lưới 6 thẻ. Thẻ đầu là thẻ lớn.
+   - Tiếp theo là mục **`#khoa-hoc`**: bảng giá 3 gói Tin học THPT (mảng `COURSES`, giá người dùng chốt 23/12/2026). Nút Đăng ký chọn sẵn loại "Khóa học" và gói trong form. Link đăng ký để dán ở nơi khác: `https://eduaistudio.pages.dev/#khoa-hoc`.
+4. **`#demo`:** chip lọc (Tất cả / Game / Tương tác / Học liệu) và lưới 7 thẻ. Thẻ đầu là thẻ lớn.
    - Sau lưới là mục **`#cong-cu`** (mảng `TOOLS`): Gọi Tên Học Sinh (repo `Ramdom-strudent_tool`) và Câu Hỏi Tương Tác (repo `question`, 3 trò gồm Đường đua tử thần, `https://cau-hoi-tuong-tac.taplamsu.workers.dev`, nút mở trang giáo viên `/gv`). Nút "Công cụ" trên đầu trang dẫn tới đây.
 5. **`#dat-hang`:** form đặt hàng.
    - Chọn loại bằng tile.
-   - Bắt buộc: tên, SĐT, môn, lớp, mô tả.
+   - Bắt buộc: tên, SĐT, môn, lớp, mô tả. Loại "Khóa học" chỉ hỏi tên, SĐT, gói, lớp (`data-not` để ẩn trường).
    - Có trường động `.dyn` và phần `<details>` "Thêm chi tiết".
    - Lỗi báo inline qua `aria-invalid`.
-   - Cột trái có mục hỏi đáp `.faq` (4 câu, chưa có bảng giá vì chưa có số liệu giá).
+   - Cột trái có mục hỏi đáp `.faq` (4 câu; giáo án, game, video chưa có bảng giá vì chưa có số liệu giá).
 6. **Dialog, toast, nút Zalo nổi** (nằm trong `<aside>`).
 
 ### Luồng gửi đơn

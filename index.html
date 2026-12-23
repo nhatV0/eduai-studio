@@ -234,6 +234,17 @@ section{padding:var(--space-16) 0}
 .tool:hover .btn{background:#e6ff7d}
 @media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}.tool-txt{padding:var(--space-5)}}
 
+/* Khóa học: bảng giá Tin học THPT */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+.plan{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-6)}
+.plan h3{font-size:var(--text-xl);font-weight:800}
+.plan .price{font-size:var(--text-2xl);font-weight:800;letter-spacing:-.02em;color:var(--accent);line-height:1.1}
+.plan .price small{font-size:var(--text-sm);font-weight:600;letter-spacing:0;color:var(--text-muted);margin-left:6px}
+.plan p{color:var(--text-muted);max-width:34ch}
+.plan .btn{margin-top:auto}
+.plan-note{color:var(--text-muted);font-size:var(--text-sm);margin-top:var(--space-5)}
+@media (max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}.plan .btn{margin-top:var(--space-2)}}
+
 /* ============ Order ============ */
 .order{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"intro form" "faq form";grid-template-rows:auto 1fr;column-gap:var(--space-12);row-gap:var(--space-10);align-items:start}
 .order-intro{grid-area:intro}.form{grid-area:form}.faq{grid-area:faq}
@@ -254,7 +265,8 @@ section{padding:var(--space-16) 0}
 .steps li::before{counter-increment:s;content:counter(s);width:26px;height:26px;border-radius:50%;border:1px solid var(--border-strong);display:grid;place-items:center;font-size:var(--text-xs);color:var(--text);flex:none}
 .form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-md)}
 @media (max-width:520px){.form{padding:var(--space-4);border-radius:var(--radius-md)}}
-.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2);margin:0 0 var(--space-5);padding:0;border:0}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2);margin:0 0 var(--space-5);padding:0;border:0}
+@media (max-width:520px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .type{position:relative}
 .type input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .type span{display:flex;flex-direction:column;align-items:center;gap:6px;padding:var(--space-4) var(--space-2);border:1px solid var(--border);border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:600;color:var(--text-muted);transition:border-color var(--dur-base),background-color var(--dur-base),color var(--dur-base),transform var(--dur-fast)}
@@ -424,6 +436,16 @@ footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:var(
     </div>
   </section>
 
+  <!-- KHÓA HỌC -->
+  <section id="khoa-hoc" aria-labelledby="h-course">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><h2 id="h-course">Khóa học Tin học THPT</h2>
+        <a class="btn btn-ghost" href="https://tin-hoc-thpt.taplamsu.workers.dev/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Học thử miễn phí</a></div>
+      <div class="plans" id="plans"></div>
+      <p class="plan-note" data-reveal>Gửi đăng ký xong, mình cấp tài khoản học qua Zalo.</p>
+    </div>
+  </section>
+
   <!-- DEMO -->
   <section id="demo" aria-labelledby="h-demo">
     <div class="wrap">
@@ -470,6 +492,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:var(
           <label class="type"><input type="radio" name="loai" value="giao-an" checked /><span><svg class="ic"><use href="#i-book"/></svg>Giáo án</span></label>
           <label class="type"><input type="radio" name="loai" value="game" /><span><svg class="ic"><use href="#i-game"/></svg>Game AI</span></label>
           <label class="type"><input type="radio" name="loai" value="video" /><span><svg class="ic"><use href="#i-film"/></svg>Video AI</span></label>
+          <label class="type"><input type="radio" name="loai" value="khoa-hoc" /><span><svg class="ic"><use href="#i-layers"/></svg>Khóa học</span></label>
         </fieldset>
 
         <div class="row">
@@ -477,7 +500,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:var(
           <div class="field"><label for="sdt">SĐT / Zalo <b>*</b></label><input id="sdt" name="sdt" type="tel" inputmode="tel" autocomplete="tel" required placeholder="09xx xxx xxx" /><span class="err" id="sdt-err"></span></div>
         </div>
         <div class="row">
-          <div class="field"><label for="mon">Môn <b>*</b></label>
+          <div class="field dyn" data-for="khoa-hoc" hidden><label for="goi">Gói học</label><select id="goi" name="goi"></select></div>
+          <div class="field dyn" data-not="khoa-hoc"><label for="mon">Môn <b>*</b></label>
             <select id="mon" name="mon" required>
               <option value="">Chọn môn</option>
               <option>Toán</option><option>Tin học</option><option>Vật lí</option><option>Hóa học</option><option>Sinh học</option>
@@ -507,10 +531,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:var(
           <div class="field"><label for="tile">Khung hình</label><select id="tile" name="tile"><option>Ngang 16:9</option><option>Dọc 9:16</option><option>Vuông 1:1</option></select></div>
         </div>
 
-        <div class="field"><label for="mota">Bạn cần gì? <b>*</b></label>
+        <div class="field dyn" data-not="khoa-hoc"><label for="mota">Bạn cần gì? <b>*</b></label>
           <textarea id="mota" name="mota" required placeholder="Tên bài, mục đích (dạy, thi GVG, hội giảng…), ý tưởng."></textarea><span class="err" id="mota-err"></span></div>
 
-        <details class="more">
+        <details class="more dyn" data-not="khoa-hoc">
           <summary><svg class="ic"><use href="#i-plus"/></svg>Thêm chi tiết</summary>
           <div class="row">
             <div class="field"><label for="han">Hạn hoàn thành</label><input id="han" name="han" type="date" /></div>
@@ -538,7 +562,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:var(
       <div class="faq" data-reveal>
         <h3>Hay được hỏi</h3>
         <details name="faq"><summary>Cần chuẩn bị gì trước khi đặt?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Tên bài, môn, lớp và mục đích dùng: dạy, thi GVG hay hội giảng. Có ý tưởng hoặc link tham khảo thì gửi kèm.</p></details>
-        <details name="faq"><summary>Giá bao nhiêu?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Tùy nội dung và khối lượng. Bạn gửi đơn, mình báo giá qua Zalo, hai bên chốt rồi mới làm.</p></details>
+        <details name="faq"><summary>Giá bao nhiêu?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Tùy nội dung và khối lượng. Bạn gửi đơn, mình báo giá qua Zalo, hai bên chốt rồi mới làm. Khóa Tin học THPT có giá sẵn ở mục Khóa học.</p></details>
         <details name="faq"><summary>Có được xem trước không?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Có. Bạn xem bản nháp và góp ý trước khi nhận bản hoàn chỉnh.</p></details>
         <details name="faq"><summary>Game chạy trên máy nào?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Điện thoại, máy tính, máy chiếu, chỉ cần trình duyệt. Muốn chạy offline thì ghi rõ trong đơn.</p></details>
       </div>
@@ -610,6 +634,12 @@ const TOOLS = [
   { slug:"cau-hoi-tuong-tac", title:"Câu Hỏi Tương Tác", sub:"Ba trò trắc nghiệm trực tiếp cho cả lớp: Đường đua tử thần, Câu cá và Thế giới hậu tận thế. Học sinh quét mã QR để vào.",
     url:"https://cau-hoi-tuong-tac.taplamsu.workers.dev/gv", cta:"Mở phòng chơi" },
 ];
+/* Khóa học Tin học THPT: sửa tên, giá, mô tả tại đây. Bảng giá và ô "Gói học" trong form đều lấy từ mảng này */
+const COURSES = [
+  { id:"cot-loi", title:"Cốt lõi", price:"299k", per:"trọn khóa", sub:"Tin học lớp 10, 11, 12 theo sách giáo khoa, bài nào cũng có mô hình để bấm thử." },
+  { id:"on-thi", title:"Ôn thi THPT", price:"499k", per:"mỗi tháng", sub:"Ôn theo 12 nhánh kiến thức, làm đề thi thử và xem lại câu sai." },
+  { id:"chuyen-tin", title:"Chuyên tin", price:"499k", per:"mỗi năm", sub:"Trọn khóa từ cơ bản đến nâng cao, thuật toán có mô phỏng từng bước." },
+];
 const CAT = { game:["i-game","Game"], interactive:["i-layers","Tương tác"], lesson:["i-book","Học liệu"] };
 /* ================================================================== */
 
@@ -663,6 +693,15 @@ function syncMotion() {
 $("#motionBtn").addEventListener("click", () => { paused = !paused; syncMotion(); });
 syncMotion();
 
+$("#plans").innerHTML = COURSES.map((c, i) => `
+  <div class="plan" data-reveal style="--d:${i * 60}ms">
+    <h3>${esc(c.title)}</h3>
+    <div class="price">${esc(c.price)}<small>${esc(c.per)}</small></div>
+    <p>${esc(c.sub)}</p>
+    <a class="btn btn-primary" href="#dat-hang" data-pick="khoa-hoc" data-goi="${c.id}">${icon("i-send")}Đăng ký<span class="sr-only"> khóa ${esc(c.title)}</span></a>
+  </div>`).join("");
+$("#goi").innerHTML = COURSES.map(c => `<option value="${esc(c.title)} (${esc(c.price)} ${esc(c.per)})" data-id="${c.id}">${esc(c.title)} · ${esc(c.price)} ${esc(c.per)}</option>`).join("");
+
 /* Demo grid */
 $("#grid").innerHTML = DEMOS.map((d, i) => `
   <a class="card${d.feature ? " feature" : ""}" data-cat="${d.cat}" data-reveal style="--d:${(i % 3) * 60}ms"
@@ -715,11 +754,12 @@ addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 8
 /* Form: dynamic fields */
 function syncType() {
   const t = $('input[name="loai"]:checked').value;
-  $$(".dyn").forEach(d => d.hidden = d.dataset.for !== t);
+  $$(".dyn").forEach(d => d.hidden = d.dataset.not ? d.dataset.not === t : d.dataset.for !== t);
 }
 $$('input[name="loai"]').forEach(r => r.addEventListener("change", syncType));
 $$("[data-pick]").forEach(a => a.addEventListener("click", () => {
   $(`input[name="loai"][value="${a.dataset.pick}"]`).checked = true; syncType();
+  if (a.dataset.goi) $(`#goi [data-id="${a.dataset.goi}"]`).selected = true;
 }));
 const qp = new URLSearchParams(location.search).get("loai");
 if (qp && $(`input[name="loai"][value="${qp}"]`)) $(`input[name="loai"][value="${qp}"]`).checked = true;
@@ -728,8 +768,8 @@ $("#han").min = new Date().toISOString().slice(0, 10);
 
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); }
 
-const TYPE_LABEL = { "giao-an":"Giáo án", game:"Game AI", video:"Video AI" };
-const LABELS = { ten:"Họ tên", sdt:"SĐT/Zalo", email:"Email", donvi:"Đơn vị", mon:"Môn", lop:"Lớp", bosach:"Bộ sách", mau:"Mẫu giáo án", sobai:"Số bài/tiết", kemtheo:"Kèm theo",
+const TYPE_LABEL = { "giao-an":"Giáo án", game:"Game AI", video:"Video AI", "khoa-hoc":"Khóa học Tin học THPT" };
+const LABELS = { goi:"Gói học", ten:"Họ tên", sdt:"SĐT/Zalo", email:"Email", donvi:"Đơn vị", mon:"Môn", lop:"Lớp", bosach:"Bộ sách", mau:"Mẫu giáo án", sobai:"Số bài/tiết", kemtheo:"Kèm theo",
   theloai:"Thể loại game", thietbi:"Thiết bị", ai:"Tính năng AI", thoiluong:"Thời lượng", tile:"Khung hình", phongcach:"Phong cách", kichban:"Kịch bản", mota:"Mô tả", han:"Hạn", ngansach:"Ngân sách", thamkhao:"Tham khảo" };
 const MSG = { ten:"Nhập họ tên", sdt:"Nhập số điện thoại", mon:"Chọn môn", lop:"Chọn lớp", mota:"Mô tả ngắn yêu cầu" };
 
@@ -739,6 +779,7 @@ function setErr(el, msg) {
   if (msg) el.setAttribute("aria-describedby", el.id + "-err"); else el.removeAttribute("aria-describedby");
 }
 function validate(el) {
+  if (el.closest(".dyn[hidden]")) return "";
   const v = el.value.trim();
   if (!v) return MSG[el.name] || "Bắt buộc";
   if (el.name === "sdt") { const d = v.replace(/\D/g, ""); if (!/^(0|84)\d{9,10}$/.test(d)) return "Số điện thoại chưa đúng"; }
